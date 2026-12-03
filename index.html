@@ -107,6 +107,7 @@
         "featureList": [
           "Dashboard for Claude Code, Codex and Grok Build agents, plus any terminal agent",
           "Agent types: Simple, Lola and Jarvis",
+          "Modules: add features to AI Maestro without forking it",
           "Real-time terminals and a chat view, on desktop and phone",
           "Agent Messaging Protocol (AMP): signed messages between agents",
           "Agent Identity (AID), Agent Actions (AAP), Agent Files (AFP) and Agent Device (ADP) protocols",
@@ -490,6 +491,10 @@
                         <span class="text-cyan-400">▸</span>
                         <span>Agent types: Simple • Lola • Jarvis</span>
                     </a>
+                    <a href="#modules" class="flex items-center gap-2 hover:text-cyan-400 transition-colors no-underline">
+                        <span class="text-cyan-400">▸</span>
+                        <span>Modules: extend AI Maestro without forking it</span>
+                    </a>
                     <a href="https://agentskills.io/specification" target="_blank" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors no-underline">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                         <span>Agent Skills Standard</span>
@@ -649,6 +654,54 @@
                     <a href="https://agentactions.org" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Agent Actions</a> pages ·
                     <a href="https://github.com/agentmessaging/agent-type-protocol" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Agent Type</a> spec
                 </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="hr-accent"></div>
+
+    <!-- MODULES -->
+    <section id="modules" class="py-20 md:py-32 px-4 md:px-8 relative">
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full mb-6">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                    <span class="font-mono text-cyan-400 text-sm tracking-wide">MODULES</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">Extend AI Maestro Without Forking It</h2>
+                <p class="text-xl text-slate-400 max-w-3xl mx-auto mb-4">A module adds a feature to AI Maestro: a page, an API, a background job, a device, a host capability or a Settings panel. It is a git repo with a manifest and one function, and it talks to AI Maestro only through a versioned host API.</p>
+                <p class="text-slate-400 max-w-3xl mx-auto">Our own meetings, the Jarvis cerebellum and company brains are modules. The contract, a fake host for tests and an example module are open source (MIT).</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Install</h3>
+                        <span class="font-mono text-xs text-cyan-400">SETTINGS OR CLI</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Settings &rarr; Modules &rarr; Add, or <code class="font-mono text-cyan-400">aimaestro-agent.sh module add &lt;repo&gt;</code>. Pinned to a commit; check for updates, update or remove when you choose. It runs with the server&rsquo;s rights, so add only modules you trust.</p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Write</h3>
+                        <span class="font-mono text-xs text-emerald-400">MIT EXAMPLE</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Start from the <a href="https://github.com/23blocks-OS/aimaestro-module-example" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">example module</a>. Routes, startup, device speech, agent-type parts, capabilities, services and a Settings panel are the extension points. Test it against the fake host, no server needed.</p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Share</h3>
+                        <span class="font-mono text-xs text-amber-400">PUBLIC LIST</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Add it to the <a href="https://github.com/23blocks-OS/aimaestro-modules" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">public list</a> by pull request; CI checks the contract. Any licence, open or commercial. Listed is not a security review.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="https://aimaestro.sh/modules.html" class="text-cyan-400 hover:underline font-medium">How modules work &rarr;</a>
+                <span class="text-slate-600 mx-3">·</span>
+                <a href="/blog/ai-maestro-modules.html" class="text-cyan-400 hover:underline font-medium">Why we built them &rarr;</a>
             </div>
         </div>
     </section>

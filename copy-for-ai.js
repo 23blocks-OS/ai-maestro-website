@@ -44,7 +44,7 @@ ${mainContent}
 ---
 
 **About AI Maestro:**
-AI Maestro is the open-source container and orchestrator for AI agents. Every agent has a type: Simple (one session of Claude Code, Codex, Grok Build or another terminal agent), Lola (the Lola Framework) or Jarvis (the session plus a cerebellum). MIT License.
+AI Maestro is the open-source container and orchestrator for AI agents. Every agent has a type: Simple (one session of Claude Code, Codex, Grok Build or another terminal agent), Lola (the Lola Framework) or Jarvis (the session plus a cerebellum). Modules add features to AI Maestro without forking it: a git repo with aimaestro-module.json and createParts(host), using a versioned host API (guide: https://aimaestro.sh/modules.html, public list: https://github.com/23blocks-OS/aimaestro-modules). MIT License.
 
 **GitHub:** https://github.com/23blocks-OS/ai-maestro
 **Website:** https://getaimaestro.com/
