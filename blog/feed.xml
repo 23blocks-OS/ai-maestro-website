@@ -5,8 +5,16 @@
   <link href="https://getaimaestro.com/blog/feed.xml" rel="self"/>
   <link href="https://getaimaestro.com/blog/"/>
   <id>https://getaimaestro.com/blog/</id>
-  <updated>2026-11-02T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Juan Peláez</name></author>
+  <entry>
+    <title>AI Maestro Modules: extend AI Maestro without forking it</title>
+    <link href="https://getaimaestro.com/blog/ai-maestro-modules.html"/>
+    <id>https://getaimaestro.com/blog/ai-maestro-modules.html</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <author><name>Juan Peláez</name></author>
+    <summary>AI Maestro now has one contract for features that plug in: a manifest, a host API and named extension points. Why we built it, when to use a module, and how to install or write one.</summary>
+  </entry>
   <entry>
     <title>AI Maestro on Azure: A Reference Architecture for a Team of Agents</title>
     <link href="https://getaimaestro.com/blog/ai-maestro-on-azure.html"/>

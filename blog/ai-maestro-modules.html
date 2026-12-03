@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W72WHGDW');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Maestro Modules: extend AI Maestro without forking it</title>
+    <meta name="description" content="AI Maestro now has one contract for features that plug in: a manifest, a host API and named extension points. Why we built it, when to use a module, and how to install or write one.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="23blocks">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://getaimaestro.com/blog/ai-maestro-modules.html">
+    <meta property="og:title" content="AI Maestro Modules: extend AI Maestro without forking it">
+    <meta property="og:description" content="AI Maestro now has one contract for features that plug in: a manifest, a host API and named extension points. Why we built it, when to use a module, and how to install or write one.">
+    <meta property="og:image" content="https://getaimaestro.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AI Maestro - Orchestrate your AI coding agents">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="AI Maestro">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Maestro Modules: extend AI Maestro without forking it">
+    <meta name="twitter:description" content="AI Maestro now has one contract for features that plug in: a manifest, a host API and named extension points. Why we built it, when to use a module, and how to install or write one.">
+    <meta name="twitter:image" content="https://getaimaestro.com/og-image.png">
+
+    <!-- Additional SEO -->
+    <meta name="keywords" content="AI Maestro modules, extend AI Maestro, plugins, extension points, host API, AI agents">
+    <link rel="canonical" href="https://getaimaestro.com/blog/ai-maestro-modules.html">
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6366f1">
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="msapplication-config" content="browserconfig.xml">
+
+    <!-- Apple Mobile Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AI Maestro">
+
+    <!-- Application Info -->
+    <meta name="application-name" content="AI Maestro">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "AI Maestro Modules: extend AI Maestro without forking it",
+      "datePublished": "2026-12-02",
+      "author": { "@type": "Organization", "name": "AI Maestro" },
+      "publisher": { "@type": "Organization", "name": "23blocks" },
+      "url": "https://getaimaestro.com/blog/ai-maestro-modules.html",
+      "isPartOf": { "@type": "SoftwareApplication", "name": "AI Maestro", "url": "https://getaimaestro.com/" }
+    }
+    </script>
+
+    
+    <!-- Typography: Syne (display) + DM Sans (body) + JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'system-ui', 'sans-serif'],
+                        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            850: '#131c31',
+                            800: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#00d4ff',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    
+    <style>
+        .prose-x p { margin-bottom: 1rem; }
+        .prose-x a { color: #22d3ee; }
+        .prose-x a:hover { color: #67e8f9; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #00d4ff 0%, #22d3ee 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hamburger menu */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        .mobile-menu {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .mobile-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block !important;
+            pointer-events: auto;
+        }
+
+        /* Horizontal rule accent */
+        .hr-accent {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: #00d4ff;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+    </style>
+
+    <link rel="alternate" type="application/atom+xml" title="AI Maestro Blog" href="https://getaimaestro.com/blog/feed.xml">
+</head>
+<body class="font-sans antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W72WHGDW"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    
+    <!-- Copy for AI Button -->
+    <button
+        onclick="copyForAI()"
+        class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 text-cyan-400 font-mono text-sm rounded hover:bg-slate-700 hover:border-cyan-500/50 transition-all duration-200"
+        title="Copy this page for AI assistants">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        COPY FOR AI
+    </button>
+
+
+    <!-- Navigation (same as index.html) -->
+    <nav class="sticky top-0 bg-slate-900/95 backdrop-blur-lg border-b border-slate-800 z-[100]">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="/" class="flex items-center gap-3 text-white no-underline whitespace-nowrap hover:opacity-80 transition-opacity duration-200">
+                    <img src="/logo-constellation.svg" alt="AI Maestro" class="w-8 h-8 md:w-10 md:h-10">
+                    <span class="font-display font-bold text-lg md:text-xl tracking-tight">AI MAESTRO</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex gap-7 items-center">
+                    <a href="/#personas" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">WHO IT'S FOR</a>
+                    <a href="/#features" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide">FEATURES</a>
+                    <a href="/iphone.html" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">MOBILE APP</a>
+                    <div class="relative group">
+                        <a href="/ecosystem.html" class="inline-flex items-center gap-1 text-slate-400 no-underline font-medium group-hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide" aria-haspopup="true">
+                            ECOSYSTEM
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                        </a>
+                        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
+                            <div class="w-72 rounded-lg border border-slate-800 bg-slate-900 shadow-2xl py-2">
+                                <a href="/ecosystem.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Overview</span><span class="block text-slate-400 text-xs mt-0.5">How AI Maestro and its pieces fit together</span></a>
+                                <a href="https://aimaestro.sh/skills.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Skills</span><span class="block text-slate-400 text-xs mt-0.5">What your agents can do, ready to install</span></a>
+                                <a href="https://aimaestro.sh/protocols.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Protocols</span><span class="block text-slate-400 text-xs mt-0.5">Open standards for messages, files and identity</span></a>
+                                <a href="/community.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Giving back</span><span class="block text-slate-400 text-xs mt-0.5">Our fixes and proposals in other open-source projects</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/blog/" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide">BLOG</a>
+                    <a href="https://aimaestro.sh/" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">GET STARTED</a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro" target="_blank" class="text-slate-400 no-underline hover:text-cyan-400 transition-colors duration-200" title="View on GitHub">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro#readme" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-cyan-500 text-slate-900 font-bold text-sm tracking-wide whitespace-nowrap hover:bg-cyan-400 transition-all duration-200" target="_blank">
+                        START FREE
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation -->
+                <div class="flex lg:hidden items-center gap-3">
+                    <a href="https://github.com/23blocks-OS/ai-maestro#readme" class="px-3 py-2 rounded bg-cyan-500 text-slate-900 font-bold text-xs tracking-wide" target="_blank">START</a>
+                    <button class="hamburger bg-transparent border-0 cursor-pointer p-2 flex flex-col gap-1.5 z-[1001]" id="hamburger" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden absolute top-full left-0 right-0 bg-slate-900 border-b border-slate-800 py-4" id="mobile-menu">
+                <a href="/#personas" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Who It's For</a>
+                <a href="/#features" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Features</a>
+                <a href="/iphone.html" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Mobile App</a>
+                <a href="/ecosystem.html" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Ecosystem</a>
+                <a href="https://aimaestro.sh/skills.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Skills</a>
+                <a href="https://aimaestro.sh/protocols.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Protocols</a>
+                <a href="/community.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Giving back</a>
+                <a href="/blog/" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Blog</a>
+                <a href="https://aimaestro.sh/" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Get Started</a>
+                <a href="https://github.com/23blocks-OS/ai-maestro" target="_blank" class="flex items-center gap-3 px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+
+
+    <article class="max-w-3xl mx-auto px-4 md:px-8 pt-12 pb-16 prose-x text-slate-300 leading-relaxed">
+        <p class="font-mono text-xs tracking-widest text-cyan-400 mb-4"><a href="/blog/" class="no-underline">BLOG</a> &nbsp;/&nbsp; MODULES</p>
+        <h1 class="font-display text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-white mb-5">AI Maestro Modules: extend AI Maestro without forking it</h1>
+        <p class="text-sm text-slate-500 mb-10 pb-6 border-b border-slate-800">AI Maestro &middot; December 2, 2026</p>
+
+        <p>AI Maestro 0.107.50 adds <strong>modules</strong>: one contract for code that adds a feature to AI Maestro without changing AI Maestro. A module is a git repo with a manifest, <code class="font-mono text-sm text-cyan-400">aimaestro-module.json</code>, and one function, <code class="font-mono text-sm text-cyan-400">createParts(host)</code>. AI Maestro loads it at startup, gives it a host API, and plugs what it returns into named extension points. Since 0.107.57 there is a public list of modules, and Settings shows each module&rsquo;s licence.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">Why we built it</h2>
+        <p>Our own features had outgrown the core. The meeting room, the Jarvis cerebellum and company brains are each a product of their own, and some of them are private. Each one plugged into AI Maestro its own way:</p>
+        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+            <li>The meeting room imported 17 internal AI Maestro files by path. A rename in the core could break meetings, and no test failed.</li>
+            <li>The Jarvis cerebellum had a loader of its own.</li>
+            <li>A company brain was loaded by the meeting room. AI Maestro did not know it was there, so it could not say whether it ran.</li>
+            <li>Nobody outside our repo could add a feature without reading the core.</li>
+        </ul>
+        <p>So we wrote the contract first and moved our own modules to it: meetings, jarvisbot and org-brain all load through the same loader now, with the same host API, and none of them reaches into AI Maestro&rsquo;s files. If the contract is good enough for our features, it is good enough for yours.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">What a module can do</h2>
+        <p>A module declares in its manifest what it provides, and AI Maestro registers only that:</p>
+        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+            <li><strong>routes</strong>: pages and APIs under its own path prefixes.</li>
+            <li><strong>lifecycle</strong>: a start after the server listens and a stop on shutdown, for background work.</li>
+            <li><strong>deviceKeys</strong>: speech and operations for devices it owns, such as a meeting room.</li>
+            <li><strong>agentTypeParts</strong>: the server side of an agent type, as jarvisbot is for the Jarvis type.</li>
+            <li><strong>capabilities</strong>: what the host can do, and why not, shown to agents and people.</li>
+            <li><strong>services</strong>: functions other modules call. The meeting room searches the company brain this way.</li>
+            <li><strong>settings</strong>: a Settings panel, which is a page of the module that Settings &rarr; Modules shows in a frame.</li>
+        </ul>
+        <p>Through the host API a module reads agents and hosts, writes into an agent&rsquo;s chat, speaks in an agent&rsquo;s voice, reads its canvas and memory, gets the secrets its manifest declares and no others, and can show AI Maestro&rsquo;s live agent face on its own pages.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">When to use one</h2>
+        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+            <li><strong>To teach agents something</strong> (a procedure, a tool), write a skill. It runs in the agent.</li>
+            <li><strong>To shape a kind of agent</strong>, make an agent type. When the type needs server code, it names the module it needs, and Settings warns when that module is missing.</li>
+            <li><strong>To add something to AI Maestro itself</strong> (a page, an API, a background job, a device, a capability, a settings panel), write a module.</li>
+            <li><strong>To change AI Maestro for everyone</strong>, open a pull request.</li>
+        </ul>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">Install one</h2>
+        <pre class="bg-slate-950 border border-slate-800 rounded-lg p-4 my-5 overflow-x-auto"><code class="font-mono text-sm text-slate-300">aimaestro-agent.sh module add https://github.com/23blocks-OS/aimaestro-module-example
+pm2 restart ai-maestro</code></pre>
+        <p>Or use Settings &rarr; Modules &rarr; Add a module. A module stays pinned to the commit you added: updating AI Maestro never moves it. <strong>Check for update</strong> shows what changed before you move, and the new manifest is checked before anything is replaced. A module that fails to load never stops the server; Settings, the API, the CLI and the Doctor say why.</p>
+        <p><strong>Read the code first.</strong> A module runs inside AI Maestro with the server&rsquo;s rights. The manifest is a declaration, not a sandbox. Install modules only from people you trust.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">Write one</h2>
+        <p>Start from the <a href="https://github.com/23blocks-OS/aimaestro-module-example">example module</a> (MIT). It has one route, one capability, a Settings panel, a start and a stop, and tests that run against the fake host AI Maestro ships in <code class="font-mono text-sm text-cyan-400">module-kit/</code>. The fake host has the same shape as the real one, and a test in AI Maestro keeps them equal, so a module tested against it loads on a real host.</p>
+        <p>The host API has a version. Adding a function keeps it; removing or changing one bumps it, and AI Maestro then serves the old version for a release. A module says which version it needs.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">Get it listed, with any licence</h2>
+        <p>The public list is <a href="https://github.com/23blocks-OS/aimaestro-modules">23blocks-OS/aimaestro-modules</a>: one JSON file, and you add your module by pull request. CI checks every entry: the repo is public with a licence, the manifest passes AI Maestro&rsquo;s own check at the listed commit, and the module starts against the fake host. Being listed means a module follows the contract. It is not a security review.</p>
+        <p>Any licence may run. AI Maestro is MIT and a module reaches it only through the host API, so you choose your licence, open or commercial. We recommend MIT, and our public modules use it.</p>
+
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">What is not there yet</h2>
+        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+            <li>Modules run in the server&rsquo;s process. There is no sandbox, and no support for modules from people the host owner does not trust.</li>
+            <li>Two extension points are designed but not built, because no module needs them yet: mesh feeds and agent programs.</li>
+            <li>Our meetings, Jarvis and company-brain modules are private for now.</li>
+        </ul>
+        <p>The guide is at <a href="https://aimaestro.sh/modules.html">aimaestro.sh/modules.html</a>, and the full contract is <code class="font-mono text-sm text-cyan-400">docs/SPEC-MODULES.md</code> in the repository.</p>
+    </article>
+    <footer class="py-16 pb-8 bg-slate-950 border-t border-slate-800 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="/logo-constellation.svg" alt="AI Maestro" class="w-8 h-8">
+                        <span class="font-display font-bold text-lg text-white">AI MAESTRO</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">The future of work is here. Orchestrate multiple AI coding agents from one dashboard.</p>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs text-slate-500 tracking-widest mb-4">LINKS</h3>
+                    <a href="/blog/" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Blog</a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">GitHub</a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro/issues" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Issues</a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/CONTRIBUTING.md" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Contributing</a>
+                    <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/LICENSE" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">License (MIT)</a>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs text-slate-500 tracking-widest mb-4">BUILT BY</h3>
+                    <p class="text-slate-400 text-sm mb-2">
+                        <a href="https://x.com/jkpelaez" target="_blank" class="text-white hover:text-cyan-400 transition-colors">Juan Peláez</a> @ <a href="https://23blocks.com" target="_blank" class="text-white hover:text-cyan-400 transition-colors">23blocks</a>
+                    </p>
+                    <p class="text-slate-500 text-xs">Made with <span class="text-red-500">♥</span> in Boulder, Colorado</p>
+                    <p class="text-slate-500 text-xs mt-1">Coded with Claude</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center">
+                <p class="text-slate-500 text-sm">© 2025-2026 Juan Peláez / 23blocks. MIT License.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy for AI functionality -->
+    <script src="/copy-for-ai.js"></script>
+</body>
+</html>
