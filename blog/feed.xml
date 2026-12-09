@@ -5,8 +5,16 @@
   <link href="https://getaimaestro.com/blog/feed.xml" rel="self"/>
   <link href="https://getaimaestro.com/blog/"/>
   <id>https://getaimaestro.com/blog/</id>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <author><name>Juan Peláez</name></author>
+  <entry>
+    <title>Your agent says it's done. Ask someone who didn't do the work.</title>
+    <link href="https://getaimaestro.com/blog/agentic-verify.html"/>
+    <id>https://getaimaestro.com/blog/agentic-verify.html</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>Juan Peláez</name></author>
+    <summary>Agents report work as done when it is not. We made NVIDIA's fix, an independent checker that never sees the builder's claims, into a skill, ran it on our own finished work, and three of four checks failed.</summary>
+  </entry>
   <entry>
     <title>AI Maestro Modules: extend AI Maestro without forking it</title>
     <link href="https://getaimaestro.com/blog/ai-maestro-modules.html"/>
