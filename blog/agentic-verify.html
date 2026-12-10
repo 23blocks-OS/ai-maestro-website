@@ -1,68 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W72WHGDW');</script>
-    <!-- End Google Tag Manager -->
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.</title>
-    <meta name="description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="23blocks">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://getaimaestro.com/blog/agentic-verify.html">
-    <meta property="og:title" content="Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.">
-    <meta property="og:description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
-    <meta property="og:image" content="https://getaimaestro.com/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="AI Maestro - Orchestrate your AI coding agents">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:site_name" content="AI Maestro">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.">
-    <meta name="twitter:description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
-    <meta name="twitter:image" content="https://getaimaestro.com/og-image.png">
-
-    <!-- Additional SEO -->
-    <meta name="keywords" content="AI Maestro modules, extend AI Maestro, plugins, extension points, host API, AI agents">
-    <link rel="canonical" href="https://getaimaestro.com/blog/agentic-verify.html">
-
-    <!-- Favicon & Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6366f1">
-
-    <!-- Theme Colors -->
-    <meta name="theme-color" content="#6366f1">
-    <meta name="msapplication-TileColor" content="#6366f1">
-    <meta name="msapplication-config" content="browserconfig.xml">
-
-    <!-- Apple Mobile Web App -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="AI Maestro">
-
-    <!-- Application Info -->
-    <meta name="application-name" content="AI Maestro">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- Schema.org Structured Data -->
-    <script type="application/ld+json">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W72WHGDW');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/maestro.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.</title>
+<meta name="description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="23blocks">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getaimaestro.com/blog/agentic-verify.html">
+<meta property="og:title" content="Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.">
+<meta property="og:description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
+<meta property="og:image" content="https://getaimaestro.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Maestro - Orchestrate your AI coding agents">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Maestro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your agent says it&#39;s done. Ask someone who didn&#39;t do the work.">
+<meta name="twitter:description" content="Agents report work as done when it is not. We made NVIDIA&#39;s fix, an independent checker that never sees the builder&#39;s claims, into a skill, ran it on our own finished work, and three of four checks failed.">
+<meta name="twitter:image" content="https://getaimaestro.com/og-image.png">
+<meta name="keywords" content="AI Maestro modules, extend AI Maestro, plugins, extension points, host API, AI agents">
+<link rel="canonical" href="https://getaimaestro.com/blog/agentic-verify.html">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -74,345 +52,109 @@
       "isPartOf": { "@type": "SoftwareApplication", "name": "AI Maestro", "url": "https://getaimaestro.com/" }
     }
     </script>
-
-    
-    <!-- Typography: Syne (display) + DM Sans (body) + JetBrains Mono (code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Syne', 'system-ui', 'sans-serif'],
-                        sans: ['DM Sans', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        slate: {
-                            950: '#020617',
-                            900: '#0f172a',
-                            850: '#131c31',
-                            800: '#1e293b',
-                        },
-                        cyan: {
-                            400: '#22d3ee',
-                            500: '#00d4ff',
-                        },
-                        amber: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-
-    <!-- GSAP CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    
-    <style>
-        .prose-x p { margin-bottom: 1rem; }
-        .prose-x a { color: #22d3ee; }
-        .prose-x a:hover { color: #67e8f9; }
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            background-color: #0f172a;
-            color: #e2e8f0;
-        }
-
-        /* Noise texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.03;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            z-index: 9999;
-        }
-
-        /* Gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #00d4ff 0%, #22d3ee 50%, #fbbf24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Hamburger menu */
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #e2e8f0;
-            transition: all 0.3s ease;
-        }
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
-        }
-        .mobile-menu {
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        .mobile-menu.active {
-            opacity: 1;
-            transform: translateY(0);
-            display: block !important;
-            pointer-events: auto;
-        }
-
-        /* Horizontal rule accent */
-        .hr-accent {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
-        }
-
-        /* Typing cursor */
-        .typing-cursor {
-            display: inline-block;
-            width: 3px;
-            height: 1em;
-            background-color: #00d4ff;
-            margin-left: 4px;
-            animation: blink 1s infinite;
-            vertical-align: text-bottom;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-    </style>
-
-    <link rel="alternate" type="application/atom+xml" title="AI Maestro Blog" href="https://getaimaestro.com/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="AI Maestro Blog" href="https://getaimaestro.com/blog/feed.xml">
 </head>
-<body class="font-sans antialiased">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W72WHGDW"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    
-    <!-- Copy for AI Button -->
-    <button
-        onclick="copyForAI()"
-        class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 text-cyan-400 font-mono text-sm rounded hover:bg-slate-700 hover:border-cyan-500/50 transition-all duration-200"
-        title="Copy this page for AI assistants">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        COPY FOR AI
-    </button>
-
-
-    <!-- Navigation (same as index.html) -->
-    <nav class="sticky top-0 bg-slate-900/95 backdrop-blur-lg border-b border-slate-800 z-[100]">
-        <div class="max-w-7xl mx-auto px-4 md:px-8">
-            <div class="flex justify-between items-center py-4">
-                <a href="/" class="flex items-center gap-3 text-white no-underline whitespace-nowrap hover:opacity-80 transition-opacity duration-200">
-                    <img src="/logo-constellation.svg" alt="AI Maestro" class="w-8 h-8 md:w-10 md:h-10">
-                    <span class="font-display font-bold text-lg md:text-xl tracking-tight">AI MAESTRO</span>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <div class="hidden lg:flex gap-7 items-center">
-                    <a href="/#personas" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">WHO IT'S FOR</a>
-                    <a href="/#features" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide">FEATURES</a>
-                    <a href="/iphone.html" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">MOBILE APP</a>
-                    <div class="relative group">
-                        <a href="/ecosystem.html" class="inline-flex items-center gap-1 text-slate-400 no-underline font-medium group-hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide" aria-haspopup="true">
-                            ECOSYSTEM
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
-                        </a>
-                        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
-                            <div class="w-72 rounded-lg border border-slate-800 bg-slate-900 shadow-2xl py-2">
-                                <a href="/ecosystem.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Overview</span><span class="block text-slate-400 text-xs mt-0.5">How AI Maestro and its pieces fit together</span></a>
-                                <a href="https://aimaestro.sh/skills.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Skills</span><span class="block text-slate-400 text-xs mt-0.5">What your agents can do, ready to install</span></a>
-                                <a href="https://aimaestro.sh/protocols.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Protocols</span><span class="block text-slate-400 text-xs mt-0.5">Open standards for messages, files and identity</span></a>
-                                <a href="/community.html" class="block px-4 py-3 no-underline hover:bg-slate-800/60"><span class="block text-white font-semibold text-sm">Giving back</span><span class="block text-slate-400 text-xs mt-0.5">Our fixes and proposals in other open-source projects</span></a>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="/blog/" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide">BLOG</a>
-                    <a href="https://aimaestro.sh/" class="text-slate-400 no-underline font-medium hover:text-cyan-400 transition-colors duration-200 text-sm tracking-wide whitespace-nowrap">GET STARTED</a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro" target="_blank" class="text-slate-400 no-underline hover:text-cyan-400 transition-colors duration-200" title="View on GitHub">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                    </a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro#readme" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-cyan-500 text-slate-900 font-bold text-sm tracking-wide whitespace-nowrap hover:bg-cyan-400 transition-all duration-200" target="_blank">
-                        START FREE
-                    </a>
-                </div>
-
-                <!-- Mobile Navigation -->
-                <div class="flex lg:hidden items-center gap-3">
-                    <a href="https://github.com/23blocks-OS/ai-maestro#readme" class="px-3 py-2 rounded bg-cyan-500 text-slate-900 font-bold text-xs tracking-wide" target="_blank">START</a>
-                    <button class="hamburger bg-transparent border-0 cursor-pointer p-2 flex flex-col gap-1.5 z-[1001]" id="hamburger" aria-label="Toggle menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Menu -->
-            <div class="mobile-menu hidden absolute top-full left-0 right-0 bg-slate-900 border-b border-slate-800 py-4" id="mobile-menu">
-                <a href="/#personas" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Who It's For</a>
-                <a href="/#features" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Features</a>
-                <a href="/iphone.html" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Mobile App</a>
-                <a href="/ecosystem.html" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Ecosystem</a>
-                <a href="https://aimaestro.sh/skills.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Skills</a>
-                <a href="https://aimaestro.sh/protocols.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Protocols</a>
-                <a href="/community.html" class="block pl-12 pr-8 py-2.5 text-slate-400 text-sm no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Giving back</a>
-                <a href="/blog/" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Blog</a>
-                <a href="https://aimaestro.sh/" class="block px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">Get Started</a>
-                <a href="https://github.com/23blocks-OS/ai-maestro" target="_blank" class="flex items-center gap-3 px-8 py-3 text-slate-300 no-underline font-medium hover:text-cyan-400 hover:bg-slate-800/50">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                    GitHub
-                </a>
-            </div>
-        </div>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W72WHGDW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AI Maestro, home"><svg viewBox="0 0 200 200" width="24" height="24" aria-hidden="true"><g stroke="#16140F" stroke-width="6" fill="none" stroke-linecap="round"><line x1="50" y1="80" x2="100" y2="60"/><line x1="100" y1="60" x2="150" y2="85"/><line x1="50" y1="80" x2="70" y2="130"/><line x1="150" y1="85" x2="130" y2="140"/><line x1="70" y1="130" x2="130" y2="140"/></g><g fill="#16140F"><circle cx="50" cy="80" r="16"/><circle cx="150" cy="85" r="16"/><circle cx="70" cy="130" r="14"/><circle cx="130" cy="140" r="14"/></g><circle cx="100" cy="60" r="17" fill="#A07A3F"/></svg><span>AI Maestro</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><b class="sr">Menu</b></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/#product">Product</a>
+      <a href="/ecosystem.html">Ecosystem</a>
+      <a href="/iphone.html">Phone</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="https://aimaestro.sh">Docs</a>
+      <a href="https://github.com/23blocks-OS/ai-maestro">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="/#begin">Install</a>
     </nav>
-
-    <script>
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-            }
-        });
-    </script>
-
-
-
-    <article class="max-w-3xl mx-auto px-4 md:px-8 pt-12 pb-16 prose-x text-slate-300 leading-relaxed">
-        <p class="font-mono text-xs tracking-widest text-cyan-400 mb-4"><a href="/blog/" class="no-underline">BLOG</a> &nbsp;/&nbsp; SKILLS</p>
-        <h1 class="font-display text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-white mb-5">Your agent says it&rsquo;s done. Ask someone who didn&rsquo;t do the work.</h1>
-        <p class="text-sm text-slate-500 mb-10 pb-6 border-b border-slate-800">AI Maestro &middot; December 9, 2026</p>
-
-        <p>This week NVIDIA&rsquo;s applied research team published <a href="https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/">Ten lessons from building NeMo Agent Experimenter</a>, about an agent that improves other agents. Lesson six has a story every team running coding agents will know. Their agent kept declaring work complete without checking it. They tried stronger instructions to the checker, then a checklist. Neither fixed it. What worked was a separate agent that looks at the result and runs its own checks, <strong>without seeing the implementer&rsquo;s claims of success</strong>.</p>
+  </div>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="/blog/">Blog</a><span aria-hidden="true"> · </span>SKILLS</p>
+    <h1 class="h1 rv" style="--d:.08s">Your agent says it&rsquo;s done. Ask someone who didn&rsquo;t do the work.</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro &middot; December 9, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>This week NVIDIA&rsquo;s applied research team published <a href="https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/">Ten lessons from building NeMo Agent Experimenter</a>, about an agent that improves other agents. Lesson six has a story every team running coding agents will know. Their agent kept declaring work complete without checking it. They tried stronger instructions to the checker, then a checklist. Neither fixed it. What worked was a separate agent that looks at the result and runs its own checks, <strong>without seeing the implementer&rsquo;s claims of success</strong>.</p>
         <p>We read that and made it a skill. Then we tried it on our own work, and it did not go the way we expected.</p>
 
-        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">The skill</h2>
+        <h2>The skill</h2>
         <p><a href="https://github.com/23blocks-OS/agentic-verify">agentic-verify</a> is a skill for Claude Code, Codex and other coding agents. When an agent finishes a task that matters, it does three things:</p>
-        <ol class="space-y-2 list-decimal pl-6 marker:text-cyan-400">
+        <ol>
             <li><strong>Writes a brief:</strong> the task in the requester&rsquo;s words, the &ldquo;done when&rdquo; criteria, where the result is (branch, URL, files) and how to run it. And nothing else: no summary, no test output, no &ldquo;fixed&rdquo;, no &ldquo;all tests pass&rdquo;. If the brief says it works, the check is worthless.</li>
-            <li><strong>Hands it to a fresh checker</strong> that has never seen the work: a subagent with a clean context, a new <code class="font-mono text-sm text-cyan-400">claude -p</code> or <code class="font-mono text-sm text-cyan-400">codex exec</code> session, or, in <a href="https://getaimaestro.com">AI Maestro</a>, another agent on another machine, reached by message.</li>
+            <li><strong>Hands it to a fresh checker</strong> that has never seen the work: a subagent with a clean context, a new <code>claude -p</code> or <code>codex exec</code> session, or, in <a href="https://getaimaestro.com">AI Maestro</a>, another agent on another machine, reached by message.</li>
             <li><strong>Acts on the verdict.</strong> The checker answers PASS, FAIL or CANNOT CHECK for each criterion, with evidence: the command it ran and what came back, the file and line. FAIL means fix and check again with a new checker. CANNOT CHECK is never turned into done.</li>
         </ol>
         <p>The checker&rsquo;s rules fit on one page. The most important one: <em>assume nothing works until you have seen it work</em>. Reading code proves only that code exists.</p>
 
-        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">We ran it on our own &ldquo;done&rdquo;</h2>
+        <h2>We ran it on our own &ldquo;done&rdquo;</h2>
         <p>We took four tasks from the previous two days, each one reported done and merged, and gave each checker only the brief.</p>
-        <div class="overflow-x-auto my-6 border border-slate-800 rounded-lg">
-            <table class="w-full text-sm">
-                <thead class="bg-slate-900"><tr><th class="p-3 text-left font-semibold text-white">The task, as reported done</th><th class="p-3 text-left font-semibold text-white">Verdict</th><th class="p-3 text-left font-semibold text-white">What the checker found</th></tr></thead>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>The task, as reported done</th><th>Verdict</th><th>What the checker found</th></tr></thead>
                 <tbody>
-                <tr><td class="p-3 align-top border-t border-slate-800">The website carries the new tagline everywhere</td><td class="p-3 align-top border-t border-slate-800"><strong class="text-red-400">FAIL</strong></td><td class="p-3 align-top border-t border-slate-800">The old line still in three page footers, the Twitter description and the share image&rsquo;s alt text</td></tr>
-                <tr><td class="p-3 align-top border-t border-slate-800">No page says the phone app is &ldquo;coming soon&rdquo;</td><td class="p-3 align-top border-t border-slate-800"><strong class="text-red-400">FAIL</strong></td><td class="p-3 align-top border-t border-slate-800">A page published that same day still said &ldquo;Android is in beta&rdquo;, twice</td></tr>
-                <tr><td class="p-3 align-top border-t border-slate-800">A contributed chat gateway, reviewed and merged &ldquo;carefully&rdquo;</td><td class="p-3 align-top border-t border-slate-800"><strong class="text-red-400">FAIL</strong></td><td class="p-3 align-top border-t border-slate-800">Two real bugs: replies could go to a person&rsquo;s <em>previous</em> account after their routing changed, and a verification token could be written to disk</td></tr>
-                <tr><td class="p-3 align-top border-t border-slate-800">Signed install packages for testers</td><td class="p-3 align-top border-t border-slate-800"><strong class="text-green-400">PASS</strong></td><td class="p-3 align-top border-t border-slate-800">It installed all three for real, tried tampered copies (refused), and found nothing private inside</td></tr>
+                <tr><td>The website carries the new tagline everywhere</td><td><strong>FAIL</strong></td><td>The old line still in three page footers, the Twitter description and the share image&rsquo;s alt text</td></tr>
+                <tr><td>No page says the phone app is &ldquo;coming soon&rdquo;</td><td><strong>FAIL</strong></td><td>A page published that same day still said &ldquo;Android is in beta&rdquo;, twice</td></tr>
+                <tr><td>A contributed chat gateway, reviewed and merged &ldquo;carefully&rdquo;</td><td><strong>FAIL</strong></td><td>Two real bugs: replies could go to a person&rsquo;s <em>previous</em> account after their routing changed, and a verification token could be written to disk</td></tr>
+                <tr><td>Signed install packages for testers</td><td><strong>PASS</strong></td><td>It installed all three for real, tried tampered copies (refused), and found nothing private inside</td></tr>
                 </tbody>
             </table>
         </div>
         <p>Three of four. All four tasks were done by the same agent, and that agent had reviewed its own work before calling it done. The gateway had been through a full review with 48 passing tests. The checker found both bugs by writing small scripts against the real code: one sent a reply after changing a person&rsquo;s account in the routing file and printed where it went.</p>
         <p>We fixed everything and, as the skill says, checked again with a new checker. This one was a standing agent on another computer, reached by message. Both bug fixes passed: it tried a dozen variations and showed that removing each fix makes a test fail. The verdict was still FAIL: the main README described the old behavior, and another page gave the wrong retry limit. Two rounds, four failed verdicts, every one with the evidence to fix it.</p>
 
-        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">The checker found our bugs before it even started</h2>
+        <h2>The checker found our bugs before it even started</h2>
         <p>Setting up that second checker as a real agent on another machine turned up three more bugs, in our own tools:</p>
-        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+        <ul>
             <li>On a computer with an access token switched on, our agent tool could not reach its own server.</li>
             <li>Creating an agent on another computer made its project folder on <em>this</em> computer, with this computer&rsquo;s home path.</li>
             <li>File attachments sent to another computer arrived as links the recipient could not open.</li>
         </ul>
         <p>The first message to the checker came back <strong>CANNOT CHECK</strong>: &ldquo;I could not get the brief, so I don&rsquo;t know the criteria and have checked nothing. This says nothing about the work itself.&rdquo; That is the answer you want. A checker that guesses is worse than no checker.</p>
 
-        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">What we took from it</h2>
-        <ul class="space-y-2 list-disc pl-6 marker:text-cyan-400">
+        <h2>What we took from it</h2>
+        <ul>
             <li><strong>The builder is the wrong judge, even when it tries hard.</strong> Every failure above was something the builder believed it had done. None was laziness. Each was the last 10% the builder&rsquo;s own summary hid from it: the second page, the old account, the README nobody re-read.</li>
             <li><strong>Keep the claims away from the checker.</strong> That is the whole trick, and it is NVIDIA&rsquo;s finding. A checker that reads &ldquo;all tests pass&rdquo; checks that the tests pass.</li>
             <li><strong>Evidence, not opinions.</strong> Every verdict line has a command and its output. You can re-run it, and you can disagree with it.</li>
             <li><strong>It costs a second run of work, so use it where a false &ldquo;done&rdquo; is expensive:</strong> shipped code, data changes, releases, work someone else builds on. Not for typo fixes.</li>
         </ul>
 
-        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mt-10 mb-4">Try it</h2>
-        <pre class="bg-slate-950 border border-slate-800 rounded-lg p-4 my-5 overflow-x-auto"><code class="font-mono text-sm text-slate-300">git clone https://github.com/23blocks-OS/agentic-verify ~/.claude/skills/agentic-verify</code></pre>
+        <h2>Try it</h2>
+        <pre><code>git clone https://github.com/23blocks-OS/agentic-verify ~/.claude/skills/agentic-verify</code></pre>
         <p>Then finish a task and say &ldquo;make sure it actually works before I tell the team.&rdquo; In AI Maestro (the skill ships in its plugin from the next release), the checker can be a standing agent on your team that slowly learns where your work usually breaks.</p>
         <p>Thanks to Gaia Di Lorenzo, Severin Klingler and Christian Sch&uuml;ller at NVIDIA for writing honestly about what did not work.</p>
-    </article>
-    <footer class="py-16 pb-8 bg-slate-950 border-t border-slate-800 px-4 md:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <img src="/logo-constellation.svg" alt="AI Maestro" class="w-8 h-8">
-                        <span class="font-display font-bold text-lg text-white">AI MAESTRO</span>
-                    </div>
-                    <p class="text-slate-400 text-sm">Run a company of AI agents and people, from anywhere.</p>
-                </div>
-                <div>
-                    <h3 class="font-mono text-xs text-slate-500 tracking-widest mb-4">LINKS</h3>
-                    <a href="/blog/" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Blog</a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">GitHub</a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro/issues" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Issues</a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/CONTRIBUTING.md" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">Contributing</a>
-                    <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/LICENSE" class="block text-slate-400 no-underline mb-2 hover:text-cyan-400 transition-colors text-sm">License (MIT)</a>
-                </div>
-                <div>
-                    <h3 class="font-mono text-xs text-slate-500 tracking-widest mb-4">BUILT BY</h3>
-                    <p class="text-slate-400 text-sm mb-2">
-                        <a href="https://x.com/jkpelaez" target="_blank" class="text-white hover:text-cyan-400 transition-colors">Juan Peláez</a> @ <a href="https://23blocks.com" target="_blank" class="text-white hover:text-cyan-400 transition-colors">23blocks</a>
-                    </p>
-                    <p class="text-slate-500 text-xs">Made with <span class="text-red-500">♥</span> in Boulder, Colorado</p>
-                    <p class="text-slate-500 text-xs mt-1">Coded with Claude</p>
-                </div>
-            </div>
-            <div class="pt-8 border-t border-slate-800 text-center">
-                <p class="text-slate-500 text-sm">© 2025-2026 Juan Peláez / 23blocks. MIT License.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Copy for AI functionality -->
-    <script src="/copy-for-ai.js"></script>
+  </div>
+  <div class="article-end wrap-text">
+    <a class="back" href="/blog/">All posts</a>
+    <button class="btn btn-secondary btn-sm" type="button" data-copy-ai>Copy for AI</button>
+    <a class="small" href="https://getaimaestro.com/blog/feed.xml">Atom feed</a>
+  </div>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg viewBox="0 0 200 200" width="20" height="20" aria-hidden="true"><g stroke="#16140F" stroke-width="6" fill="none" stroke-linecap="round"><line x1="50" y1="80" x2="100" y2="60"/><line x1="100" y1="60" x2="150" y2="85"/><line x1="50" y1="80" x2="70" y2="130"/><line x1="150" y1="85" x2="130" y2="140"/><line x1="70" y1="130" x2="130" y2="140"/></g><g fill="#16140F"><circle cx="50" cy="80" r="16"/><circle cx="150" cy="85" r="16"/><circle cx="70" cy="130" r="14"/><circle cx="130" cy="140" r="14"/></g><circle cx="100" cy="60" r="17" fill="#A07A3F"/></svg><span>AI Maestro</span></a>
+        <p style="margin-top:14px;max-width:28em">Run a company of AI agents and people, from anywhere.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="/iphone.html">Phone app</a></li><li><a href="/ecosystem.html">Ecosystem</a></li><li><a href="/experiments.html">Experiments</a></li><li><a href="/community.html">Giving back</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h2>Use it</h2><ul><li><a href="/claude-code.html">Claude Code</a></li><li><a href="/codex.html">Codex CLI</a></li><li><a href="/grok-build.html">Grok Build</a></li><li><a href="/agent-messaging.html">Agent messaging</a></li><li><a href="/multi-machine.html">Many machines</a></li><li><a href="/self-hosted.html">Self-hosted</a></li><li><a href="/agent-orchestration.html">What is orchestration?</a></li></ul></div>
+      <div><h2>Docs</h2><ul><li><a href="https://aimaestro.sh">Install</a></li><li><a href="https://aimaestro.sh">Guides</a></li><li><a href="https://aimaestro.sh">Reference</a></li><li><a href="https://aimaestro.sh">Help</a></li></ul></div>
+      <div><h2>Source</h2><ul><li><a href="https://github.com/23blocks-OS/ai-maestro">GitHub</a></li><li><a href="https://github.com/23blocks-OS/ai-maestro/releases">Releases</a></li><li><a href="https://github.com/23blocks-OS/ai-maestro/blob/main/LICENSE">Licence (MIT)</a></li><li><button class="linkish" type="button" data-copy-ai>Copy for AI</button></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2025–2026 Juan Peláez / 23blocks. MIT licence.</span><span>Made in Boulder, Colorado.</span></div>
+  </div>
+</footer>
+<script src="../assets/js/maestro.js" defer></script>
 </body>
 </html>
