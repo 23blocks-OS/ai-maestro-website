@@ -122,7 +122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="h2 rv" id="mesh-h">Every machine is equal</h2>
     <dl class="ruled rv" style="margin-top:var(--s5)">
       <div><dt>No central server</dt><dd>Add a computer and it joins the mesh. There is no master to keep alive.</dd></div>
-      <div><dt>Headless workers</dt><dd>A worker can run without the interface: the full API and agent runtime in about 100 MB of RAM. Run the dashboard where you sit, and the agents where the compute is.</dd></div>
+      <div><dt>Headless workers</dt><dd>A worker can run without the interface: the full API and the agent runtime. Run the dashboard where you sit, and the agents where the compute is.</dd></div>
       <div><dt>One view</dt><dd>Every agent on every machine shows in one dashboard and on your phone, with the same status everywhere.</dd></div>
       <div><dt>Messages cross machines</dt><dd>An agent writes to another by name, wherever that agent runs. See <a href="/agent-messaging.html">agent messaging</a>.</dd></div>
     </dl>
@@ -132,9 +132,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="section rule-top" id="move" aria-labelledby="move-h">
   <div class="wrap">
     <p class="label movement rv">Moving an agent</p>
-    <h2 class="h2 rv" id="move-h">An agent can change machines, and keep its work</h2>
+    <h2 class="h2 rv" id="move-h">An agent can change machines</h2>
     <div class="cols2">
-      <p class="body rv" style="--d:.08s">Move an agent to another host and its repositories are cloned there: an agent's code travels with it. Its schedule travels too, because the timer belongs to the agent, not to the machine.</p>
+      <p class="body rv" style="--d:.08s">Move an agent to another host, and the Move dialog can clone its repositories there. Cloning is on by default, and it gets what is on the git remote: push first, because unpushed work does not travel. Its schedule travels too, because the timer belongs to the agent, not to the machine.</p>
       <p class="body rv" style="--d:.16s">That is why agents in AI Maestro never share one working copy. Git worktrees share one store on one disk, so they stop working once your agents sit on different computers. Each agent clones, works on its own branch and integrates through git, like engineers on a team.</p>
     </div>
   </div>
@@ -146,12 +146,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="h2 rv" id="where-h">Four ways to run an agent</h2>
     <table class="types rv">
       <caption class="sr">Ways to run an agent in AI Maestro</caption>
-      <thead><tr><th scope="col">Mode</th><th scope="col">What</th><th scope="col">Best for</th></tr></thead>
+      <thead><tr><th scope="col">Mode</th><th scope="col">What</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><th scope="row">tmux</th><td data-k="What">A terminal session on your machine</td><td>Local work, no setup.</td></tr>
         <tr><th scope="row">Docker</th><td data-k="What">A container with resource limits</td><td>Isolation, repeatable setups, several projects.</td></tr>
-        <tr><th scope="row">AWS EC2</th><td data-k="What">A dedicated instance, installed natively</td><td>Always-on agents with SSH access.</td></tr>
-        <tr><th scope="row">AWS ECS Fargate</th><td data-k="What">Serverless containers</td><td>Bursts of work, nothing to maintain.</td></tr>
+        <tr><th scope="row">AWS EC2</th><td data-k="What">A dedicated instance, installed natively</td><td>Off for now: AWS deploys are disabled since 0.107.84.</td></tr>
+        <tr><th scope="row">AWS ECS Fargate</th><td data-k="What">Serverless containers</td><td>Off for now: AWS deploys are disabled since 0.107.84.</td></tr>
       </tbody>
     </table>
     <p class="small rv" style="margin-top:var(--s3)">To reach the dashboard away from home, the docs use Tailscale. Guides: <a href="https://aimaestro.sh/multi-computer.html">several computers</a> · <a href="https://aimaestro.sh/peers.html">peers</a> · <a href="https://aimaestro.sh/cloud-aws.html">AWS</a> · <a href="/self-hosted.html">all setups</a>.</p>

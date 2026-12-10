@@ -112,7 +112,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <p class="label movement rv">Self-hosted</p>
     <h1 class="display rv" id="hero-h" style="--d:.08s">Run your agents on machines you control</h1>
-    <p class="lead rv" style="--d:.16s">AI Maestro is software you install, not a service you sign up for. It runs on your Mac, your Linux box, your Windows PC or your server. There is no account to create, and the dashboard, your agents' files and their memory stay on your machines.</p>
+    <p class="lead rv" style="--d:.16s">AI Maestro is software you install, not a service you sign up for. It runs on your Mac, your Linux box, your Windows PC or your server. There is no account to create, and the dashboard, your agents' files and their memory are stored on your machines.</p>
   </div>
 </section>
 
@@ -123,7 +123,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ledger rv" style="--d:.1s">
       <div><p class="big">Node 24</p><p class="small">And tmux. On Windows, a native tmux called psmux takes its place.</p></div>
       <div><p class="big">4 GB</p><p class="small">Of memory to build it, or 2 GB with swap. Once built, it runs in a few hundred MB.</p></div>
-      <div><p class="big">5–10 min</p><p class="small">To install, with one command. A headless worker runs in about 100 MB.</p></div>
+      <div><p class="big">5–10 min</p><p class="small">To install, with one command.</p></div>
     </div>
   </div>
 </section>
@@ -142,7 +142,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><th scope="row">Docker</th><td data-k="Guide"><a href="https://aimaestro.sh/docker-local.html">Local</a> · <a href="https://aimaestro.sh/docker-hybrid.html">Hybrid</a></td><td>Agents in containers, with resource limits.</td></tr>
         <tr><th scope="row">A Linux server</th><td data-k="Guide"><a href="https://github.com/23blocks-OS/ai-maestro/blob/main/docs/LINUX-DEPLOYMENT.md">Linux deployment</a></td><td>With machine sizes, measured in Docker containers.</td></tr>
         <tr><th scope="row">Several computers</th><td data-k="Guide"><a href="https://aimaestro.sh/multi-computer.html">Several computers</a></td><td>A peer mesh with no central server. See <a href="/multi-machine.html">many machines</a>.</td></tr>
-        <tr><th scope="row">AWS</th><td data-k="Guide"><a href="https://aimaestro.sh/cloud-aws.html">AWS</a></td><td>Agents on EC2 or ECS Fargate, managed with Terraform.</td></tr>
+        <tr><th scope="row">AWS</th><td data-k="Guide"><a href="https://aimaestro.sh/cloud-aws.html">AWS</a></td><td>Agents on EC2 or ECS Fargate, managed with Terraform. Off for now: disabled since 0.107.84.</td></tr>
       </tbody>
     </table>
     <p class="small rv" style="margin-top:var(--s3)">Reports, not guides: <a href="/blog/ai-maestro-on-google-cloud.html">a reference deployment on Google Cloud</a>, and <a href="/blog/ai-maestro-on-azure.html">a guest author's design for Azure</a>, which we have not built.</p>
@@ -155,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="h2 rv" id="stays-h">No account, and the data on your machines</h2>
     <dl class="ruled rv" style="margin-top:var(--s5)">
       <div><dt>No account</dt><dd>You install it and run it. There is nothing to sign up for.</dd></div>
-      <div><dt>Your machines</dt><dd>Agents, their files and their memory live on the computers you run them on. Messages between your own agents stay on your machines.</dd></div>
+      <div><dt>Your machines</dt><dd>Agents, their files and their memory are stored on the computers you run them on. Building that memory sends conversations to a model provider. Messages between your own agents stay on your machines.</dd></div>
       <div><dt>Your models</dt><dd>Each agent's program talks to its own model provider, with its own sign-in or key, under your account with that provider.</dd></div>
       <div><dt>Secrets</dt><dd>Agents use a credential by name without seeing it. Values stay in a local vault: macOS Keychain, Linux libsecret or an encrypted file.</dd></div>
       <div><dt>Reaching it</dt><dd>Keep the dashboard on your own network. To reach it from elsewhere, the docs use Tailscale. <a href="https://aimaestro.sh/security.html">Security guide</a></dd></div>

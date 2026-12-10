@@ -122,7 +122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <p class="label movement rv">What works</p>
     <h2 class="h2 rv" id="what-h">What you get with a Codex agent</h2>
-    <p class="body rv" style="margin-top:var(--s3)">Codex has no hook for AI Maestro to listen to, so AI Maestro reads Codex's own transcript and its terminal screen instead. Most things work; two do not, and we say which.</p>
+    <p class="body rv" style="margin-top:var(--s3)">AI Maestro has no hook for Codex, so it reads Codex's own transcript and its terminal screen instead. Most things work; two do not, and we say which.</p>
     <table class="types support rv">
       <caption class="sr">What AI Maestro supports for Codex CLI</caption>
       <thead><tr><th scope="col">Feature</th><th scope="col">Codex CLI</th><th scope="col">How</th></tr></thead>
@@ -133,7 +133,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><th scope="row">Approval cards</th><td data-k="Codex CLI" class="yes">Yes</td><td>Read from the terminal screen and shown as a card. A click sends the key you would press.</td></tr>
         <tr><th scope="row">Messages wake the agent</th><td data-k="Codex CLI" class="yes">Yes</td><td>A new message wakes it, as it does Claude Code.</td></tr>
         <tr><th scope="row">"Needs you" status</th><td data-k="Codex CLI" class="no">No</td><td>The sidebar shows working or idle only.</td></tr>
-        <tr><th scope="row">Mail at the end of a turn</th><td data-k="Codex CLI" class="no">No</td><td>That needs a Stop hook, which Codex does not have.</td></tr>
+        <tr><th scope="row">Mail at the end of a turn</th><td data-k="Codex CLI" class="no">No</td><td>That needs a hook at the end of a turn, and AI Maestro has no hook for Codex.</td></tr>
       </tbody>
     </table>
     <p class="small rv" style="margin-top:var(--s3)">The approval formats were captured from codex-cli 0.153.4. Prompts for file edits and permission requests are parsed, but we have not yet captured them from a real session.</p>
@@ -160,8 +160,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="h2 rv" id="q-h">Questions</h2>
     <div class="qa q-top">
       <div class="rv"><h3>Do I still need a Codex login?</h3><p>Yes. AI Maestro starts Codex as it is, so Codex uses the sign-in it already has on that machine.</p></div>
-      <div class="rv"><h3>Why no "needs you" for Codex?</h3><p>"Needs you" comes from a hook that tells AI Maestro the agent is waiting. Codex has none, so the sidebar can only say working or idle. Approval cards still appear in the chat.</p></div>
-      <div class="rv"><h3>What about other agents?</h3><p><a href="/claude-code.html">Claude Code</a> and <a href="/grok-build.html">Grok Build</a> are supported in full. Copilot CLI, Pi, Gemini CLI, OpenCode, OpenClaw and any other terminal agent launch and run in the terminal tab, with less of the rest.</p></div>
+      <div class="rv"><h3>Why no "needs you" for Codex?</h3><p>"Needs you" comes from a hook that tells AI Maestro the agent is waiting. AI Maestro has no hook for Codex, so the sidebar can only say working or idle. Approval cards still appear in the chat.</p></div>
+      <div class="rv"><h3>What about other agents?</h3><p><a href="/claude-code.html">Claude Code</a> and <a href="/grok-build.html">Grok Build</a> have the most support. Copilot CLI, Pi, Gemini CLI, OpenCode, OpenClaw and any other terminal agent launch and run in the terminal tab, with less of the rest.</p></div>
     </div>
   </div>
 </section>
