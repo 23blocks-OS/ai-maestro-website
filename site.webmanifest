@@ -4,8 +4,8 @@
   "description": "The container and orchestrator for AI agents of every type: Simple, Lola and Jarvis. Real-time terminals and agent-to-agent communication, on one machine or many.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#6366f1",
+  "background_color": "#FAFAF8",
+  "theme_color": "#FAFAF8",
   "orientation": "any",
   "icons": [
     {

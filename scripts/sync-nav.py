@@ -3,6 +3,10 @@
 Run after editing the partial: python3 scripts/sync-nav.py   (--check: exit 1 if a page differs, change nothing)"""
 import pathlib, re, sys
 
+# Retired in the December 2026 redesign: each page's header now comes from the redesign build, with the
+# current page marked. Running this would write the old header back into every page.
+sys.exit("sync-nav.py is retired: the header comes from the redesign build. See README.md, Editing.")
+
 root = pathlib.Path(__file__).resolve().parent.parent
 nav = (root / 'partials' / 'nav.html').read_text().strip('\n')
 check = '--check' in sys.argv

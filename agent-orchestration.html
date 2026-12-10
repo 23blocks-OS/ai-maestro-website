@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W72WHGDW');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/maestro.css">
+<link rel="stylesheet" href="assets/css/article.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>What is AI agent orchestration? A plain guide · AI Maestro</title>
+<meta name="description" content="AI agent orchestration, explained plainly: the jobs it covers (roles, messages, memory, approvals, schedules, placement), its two styles, and when you need it.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="23blocks">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getaimaestro.com/agent-orchestration.html">
+<meta property="og:title" content="What is AI agent orchestration? A plain guide · AI Maestro">
+<meta property="og:description" content="AI agent orchestration, explained plainly: the jobs it covers (roles, messages, memory, approvals, schedules, placement), its two styles, and when you need it.">
+<meta property="og:image" content="https://getaimaestro.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Maestro: Run a company of AI agents and people. From anywhere.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Maestro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is AI agent orchestration? A plain guide · AI Maestro">
+<meta name="twitter:description" content="AI agent orchestration, explained plainly: the jobs it covers (roles, messages, memory, approvals, schedules, placement), its two styles, and when you need it.">
+<meta name="twitter:image" content="https://getaimaestro.com/og-image.png">
+<link rel="canonical" href="https://getaimaestro.com/agent-orchestration.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "What is AI agent orchestration? A plain guide",
+    "headline": "What is AI agent orchestration? A plain guide",
+    "description": "AI agent orchestration, explained plainly: the jobs it covers (roles, messages, memory, approvals, schedules, placement), its two styles, and when you need it.",
+    "url": "https://getaimaestro.com/agent-orchestration.html",
+    "inLanguage": "en",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "AI Maestro",
+      "url": "https://getaimaestro.com/",
+      "applicationCategory": "DeveloperApplication",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "23blocks",
+      "url": "https://23blocks.com"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "AI Maestro",
+        "item": "https://getaimaestro.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Agent orchestration",
+        "item": "https://getaimaestro.com/agent-orchestration.html"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W72WHGDW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AI Maestro, home"><svg viewBox="0 0 200 200" width="24" height="24" aria-hidden="true"><g stroke="#16140F" stroke-width="6" fill="none" stroke-linecap="round"><line x1="50" y1="80" x2="100" y2="60"/><line x1="100" y1="60" x2="150" y2="85"/><line x1="50" y1="80" x2="70" y2="130"/><line x1="150" y1="85" x2="130" y2="140"/><line x1="70" y1="130" x2="130" y2="140"/></g><g fill="#16140F"><circle cx="50" cy="80" r="16"/><circle cx="150" cy="85" r="16"/><circle cx="70" cy="130" r="14"/><circle cx="130" cy="140" r="14"/></g><circle cx="100" cy="60" r="17" fill="#A07A3F"/></svg><span>AI Maestro</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><b class="sr">Menu</b></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/#product">Product</a>
+      <a href="/ecosystem.html">Ecosystem</a>
+      <a href="/iphone.html">Phone</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://aimaestro.sh">Docs</a>
+      <a href="https://github.com/23blocks-OS/ai-maestro">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="/#begin">Install</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="label movement rv">A plain guide</p>
+    <h1 class="h1 rv" style="--d:.08s">What is AI agent orchestration?</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro · December 10, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>AI agent orchestration is the work of making several AI agents act as one system: deciding who does what, passing work and information between them, keeping what they know, and bringing a person in when a decision needs one.</p>
+<p>With one agent, you do all of that yourself, in your head. With two or three, you start copying text between windows. Past that, the copying becomes your job. Orchestration is the name for the tools and habits that take that job back.</p>
+
+<h2>The jobs it covers</h2>
+<p>Whatever tool you use, the same six jobs come up.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Job</th><th>The question it answers</th><th>In AI Maestro</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Roles</strong></td><td>Who owns which work?</td><td>Each agent has a name, a role, a manager and the repositories it owns.</td></tr>
+    <tr><td><strong>Messages</strong></td><td>How does work move between agents?</td><td>An inbox per agent and signed messages (<a href="/agent-messaging.html">AMP</a>).</td></tr>
+    <tr><td><strong>Memory</strong></td><td>What does an agent know tomorrow?</td><td>Long-term memory per agent, built each night from its conversations.</td></tr>
+    <tr><td><strong>Approvals</strong></td><td>When must a person decide?</td><td>Rules that allow, deny or ask, and approval cards on desktop and phone.</td></tr>
+    <tr><td><strong>Schedules</strong></td><td>What runs without being asked?</td><td>A schedule that belongs to the agent and moves with it.</td></tr>
+    <tr><td><strong>Placement</strong></td><td>Which machine does the work?</td><td>A mesh of your computers, with agents that can <a href="/multi-machine.html">move between them</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Two styles</h2>
+<p>Tools for orchestration tend to follow one of two models. Both are useful. They answer different needs.</p>
+<h3>Agents as steps in a program</h3>
+<p>A program calls agents like functions: plan, then write, then review, then stop. The program holds the state and decides the order. This suits a fixed pipeline that runs, finishes and is run again. The agents do not need to outlive the run.</p>
+<h3>Agents as a standing team</h3>
+<p>Each agent is long-lived, closer to an employee than to a step. It owns something (a repository, a product, a process), keeps its memory between sessions, and gets better at its work over months. Agents talk to each other directly, and a person leads the team instead of running each step. This suits ongoing work that never really ends: a product, a support desk, a company.</p>
+<p>AI Maestro is built for the second model. It does not hide the agents behind a program; it gives each one a terminal you can open, an inbox, and a place on a board.</p>
+
+<h2>When you need it</h2>
+<ul>
+<li><strong>You copy text between agent windows</strong> more than a few times a day. Messages fix that.</li>
+<li><strong>Your agents start cold every morning</strong> and you explain the same context again. Memory fixes that.</li>
+<li><strong>You cannot tell which agent is waiting for you.</strong> One status, "needs you", fixes that.</li>
+<li><strong>Your agents need different machines</strong>, such as a Mac for iOS builds and Linux for Docker. Placement fixes that.</li>
+</ul>
+<p>If you run one agent at a time on one task, you probably do not need orchestration yet. A good terminal agent is enough.</p>
+
+<h2>What it does not do</h2>
+<p>Orchestration does not make an agent smarter or safer by itself. It organizes the work. Each agent is still as good as its model and its instructions, and safety still comes from the limits you set: permissions, credentials the agent cannot see, and machines it cannot reach.</p>
+
+<h2>Try it</h2>
+<p>AI Maestro is free and open source (MIT). It runs <a href="/claude-code.html">Claude Code</a>, <a href="/codex.html">Codex CLI</a>, <a href="/grok-build.html">Grok Build</a> and any terminal agent, on <a href="/self-hosted.html">machines you control</a>.</p>
+<pre><code>curl -fsSL aimaestro.sh/install | bash</code></pre>
+  </div>
+  <div class="article-end wrap-text">
+    <a class="back" href="/">AI Maestro</a>
+    <button class="btn btn-secondary btn-sm" type="button" data-copy-ai>Copy for AI</button>
+  </div>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg viewBox="0 0 200 200" width="20" height="20" aria-hidden="true"><g stroke="#16140F" stroke-width="6" fill="none" stroke-linecap="round"><line x1="50" y1="80" x2="100" y2="60"/><line x1="100" y1="60" x2="150" y2="85"/><line x1="50" y1="80" x2="70" y2="130"/><line x1="150" y1="85" x2="130" y2="140"/><line x1="70" y1="130" x2="130" y2="140"/></g><g fill="#16140F"><circle cx="50" cy="80" r="16"/><circle cx="150" cy="85" r="16"/><circle cx="70" cy="130" r="14"/><circle cx="130" cy="140" r="14"/></g><circle cx="100" cy="60" r="17" fill="#A07A3F"/></svg><span>AI Maestro</span></a>
+        <p style="margin-top:14px;max-width:28em">Run a company of AI agents and people, from anywhere.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="/iphone.html">Phone app</a></li><li><a href="/ecosystem.html">Ecosystem</a></li><li><a href="/experiments.html">Experiments</a></li><li><a href="/community.html">Giving back</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h2>Use it</h2><ul><li><a href="/claude-code.html">Claude Code</a></li><li><a href="/codex.html">Codex CLI</a></li><li><a href="/grok-build.html">Grok Build</a></li><li><a href="/agent-messaging.html">Agent messaging</a></li><li><a href="/multi-machine.html">Many machines</a></li><li><a href="/self-hosted.html">Self-hosted</a></li><li><a href="/agent-orchestration.html">What is orchestration?</a></li></ul></div>
+      <div><h2>Docs</h2><ul><li><a href="https://aimaestro.sh">Install</a></li><li><a href="https://aimaestro.sh">Guides</a></li><li><a href="https://aimaestro.sh">Reference</a></li><li><a href="https://aimaestro.sh">Help</a></li></ul></div>
+      <div><h2>Source</h2><ul><li><a href="https://github.com/23blocks-OS/ai-maestro">GitHub</a></li><li><a href="https://github.com/23blocks-OS/ai-maestro/releases">Releases</a></li><li><a href="https://github.com/23blocks-OS/ai-maestro/blob/main/LICENSE">Licence (MIT)</a></li><li><button class="linkish" type="button" data-copy-ai>Copy for AI</button></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2025–2026 Juan Peláez / 23blocks. MIT licence.</span><span>Made in Boulder, Colorado.</span></div>
+  </div>
+</footer>
+<script src="assets/js/maestro.js" defer></script>
+</body>
+</html>
