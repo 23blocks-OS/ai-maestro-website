@@ -182,7 +182,8 @@ for rel in pages:
         print(f"wrote {rel} ({size//1024} KB)")
 
 if PREVIEW:
-    for name in ("assets", "images", "videos", "favicon.svg", "favicon.ico", "apple-touch-icon-180x180.png", "site.webmanifest"):
+    for name in ("assets", "images", "videos", "favicon.svg", "favicon.ico", "apple-touch-icon-180x180.png", "site.webmanifest",
+                 "icon-192x192.png", "icon-512x512.png"):
         target = os.path.join(OUT, name)
         if not os.path.lexists(target):
             os.symlink(os.path.join(ROOT, name), target)
