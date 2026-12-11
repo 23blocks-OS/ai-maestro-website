@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:experiments}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text no-rule">
+    <p class="label movement rv">Experiments</p>
+    <h1 class="h1 rv" style="--d:.08s">How we try ideas on human and agent work</h1>
+    <p class="lead rv" style="--d:.16s">Nobody knows yet what working with a fleet of AI agents should feel like. So we build small, real prototypes, put them behind a switch, and see what lands.</p>
+  </header>
+  <div class="prose wrap-text">
+<h2>What an experiment is here</h2>
+<p>An experiment is a feature we are not sure about. It might become part of the product, change shape, or disappear. It is <strong>off by default</strong>, labelled beta, and lives in one place: <strong>Settings &rarr; Experiments</strong>. Turn one on and it appears in your dashboard; leave it off and a default install never shows it and never loads its code.</p>
+<p>An experiment is not a promise. We say so in the changelog when one graduates, changes, or is removed.</p>
+<h2>How they work</h2>
+<ul>
+<li><strong>A switch in your browser.</strong> Each experiment is a flag stored in this browser only. Turning it on changes nothing on the server, on other browsers, or for other people on your machines.</li>
+<li><strong>The same data as everything else.</strong> An experiment reads what the rest of AI Maestro already knows: your agents on every host, their organizations, their cards, their messages. It never keeps a second copy of the truth. Agent status, for example, comes from one source for every view, so an experiment cannot disagree with the sidebar.</li>
+<li><strong>It only claims what the data says.</strong> If the status feed does not carry what an agent is waiting for, the view says &ldquo;needs you&rdquo; and does not guess the question.</li>
+<li><strong>It works across machines.</strong> Your fleet is rarely on one computer, so an experiment that only works on one host is not finished.</li>
+<li><strong>It comes with a question.</strong> Each one states what we are asking, what we are betting, and how we would know. If we cannot say how we would know, we do not ship it.</li>
+</ul>
+<p>Today there is one experiment on the switch. More will join it.</p>
+<p>The longer story, with the mistakes and the evidence, is in the blog: <a href="/blog/human-agent-interaction.html">Where should you look? What building a world for AI agents taught us</a>.</p>
+<h2>Our experiments in human and agent interaction</h2>
+<p>The pattern we keep returning to: a person who runs many agents needs to know <em>where to look</em>, <em>what is waiting on them</em>, and <em>how to reach the right agent or team in one step</em>.</p>
+<section class="entry experiment" aria-labelledby="world-h">
+    <div class="entry-h"><h3 id="world-h">World view<span class="beta">Beta</span></h3></div>
+    <figure>{{SVG:levels}}</figure>
+    <dl class="facts">
+      <div><dt>The question</dt><dd>When you run dozens of agents across several machines and several companies, can a map show you where to look faster than a list can?</dd></div>
+      <div><dt>The bet</dt><dd>Place carries meaning people already have. An organization is an island, a machine is a building, an agent is a person in a room. Status becomes a pose and a place, not only a colour: working at a desk, ready standing, waiting for you at the front, waving.</dd></div>
+      <div><dt>What is in it</dt><dd>Three levels (island, building, room). Three lenses: <strong>Status</strong>, <strong>Work</strong> (open cards on every host, and a list of what is waiting on you) and <strong>Relations</strong> (arcs for who messages whom and who shares cards, teams you can light up). A <strong>replay</strong> of the last hours of messages. A way into every agent: its chat, its terminal, a Zoom call, a Companion call, or its team&rsquo;s meeting. Optional VR in a headset or an emulator.</dd></div>
+      <div><dt>How we will know</dt><dd>Whether people open it more than once, whether they use it to find the agent that needs them faster than the list does, and whether the relations view shows them something they did not know. We have not measured any of this yet; today it is a bet with a working prototype.</dd></div>
+      <div><dt>Not yet checked</dt><dd>A real headset: comfort and performance on a standalone Quest. Whether a 3D map beats a plain table for live monitoring at all; we found no study that shows it does.</dd></div>
+    </dl>
+  </section>
+<h3>Ideas we have shipped in the same spirit</h3>
+<p>Already in the product, not behind the switch. They are the same kind of bet, about how a person and an agent should meet:</p>
+<ul>
+<li><strong>Working, Needs you, Ready, Offline.</strong> Four states with one meaning everywhere. &ldquo;Needs you&rdquo; is only an agent that asked for approval or has an open question, never one that is merely idle.</li>
+<li><strong>The Attention page and the Matrix.</strong> A place where what needs you is gathered, and your cards in four Eisenhower squares.</li>
+<li><strong>Zoom.</strong> A call-style wall where every agent is a card you can join, with its terminal one click away.</li>
+<li><strong>Companion.</strong> A call with one agent: its face and its voice instead of typing.</li>
+<li><strong>Team meetings.</strong> A room where several agents and you work one problem together.</li>
+<li><strong>Agent-to-agent messaging.</strong> Agents write to each other with signed messages; the World view now draws who talks to whom.</li>
+</ul>
+<h2>What we learned before building</h2>
+<p>Before the second round of the World view we read ten open-source &ldquo;agent office&rdquo; projects and the research on virtual workplaces and gamification. What changed our plan:</p>
+<ul>
+<li><strong>Everyone builds the &ldquo;waiting on you&rdquo; signal.</strong> Pixel Agents, Hermes Pixel Office and codemap give the blocked agent a speech bubble, a bounce or a counter, and Claude-Office lets you answer the permission prompt in the scene. We made it the centre of the view.</li>
+<li><strong>Almost nobody does many machines, many companies, or people beside agents.</strong> Nearly every project we read shows one office on one computer, and none grouped agents by company or by team. That is the open ground.</li>
+<li><strong>Virtual offices keep closing.</strong> Meta shut down Horizon Workrooms in February 2026, and Spatial closed its Creator platform citing the cost of hosting multi-user 3D worlds. The ones that last are lightweight: 2D, browser, mobile. So the map is a lens, never the only door, and everything in it is also reachable from the flat dashboard.</li>
+<li><strong>A week of full-time VR work was measurably worse than a desktop.</strong> In a 2022 Microsoft Research study, participants reported higher workload, frustration and eye strain in VR, and two dropped out on the first day. VR stays optional.</li>
+<li><strong>Points and streaks change behaviour in ways nobody wanted.</strong> When GitHub removed its streak counter, long streaks got shorter, and the data suggests some streak days had been padded with trivial commits. Rewards can also crowd out intrinsic motivation. So no streaks, no XP and no leaderboards for people or agents.</li>
+</ul>
+<h2>Where this could go</h2>
+<p>If people and agents will one day share virtual workplaces, the pieces that matter are the ones that outlive any one world: a stable identity for each agent (ours is signed), memory and skills that belong to the agent, and a view that is derived from real state instead of storing its own. The World view is built that way on purpose: it keeps nothing of its own, so it can be rebuilt in another surface, a headset or a phone, from the same feeds.</p>
+<p>We will also keep agents visibly agents. A person should never have to wonder whether the one waving at them is a colleague or a process.</p>
+<h2>Try it, and tell us</h2>
+<ol>
+<li>Open <strong>Settings &rarr; Experiments</strong> in AI Maestro and turn on <strong>World view (beta)</strong>.</li>
+<li>Click the new <strong>World</strong> button in the header.</li>
+<li>Try the three lenses, light up a team, press Replay, and open an agent from its card.</li>
+</ol>
+<p>What would make it earn a place in your day, or what is just in the way? Tell us in <a href="https://github.com/23blocks-OS/ai-maestro/issues">the issues</a>. The full guide is <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/docs/WORLD-VIEW.md">docs/WORLD-VIEW.md</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/pablodelucca/pixel-agents">Pixel Agents</a>, <a href="https://github.com/W17ant/Claude-Office">Claude-Office</a>, <a href="https://github.com/teknium1/hermes-pixel-office">Hermes Pixel Office</a>, <a href="https://github.com/JamsusMaximus/codemap">codemap</a>, <a href="https://github.com/Pardesco/hypernovum">Hypernovum</a>: open-source agent visualisers we read (READMEs, not code).</li>
+<li><a href="https://www.roadtovr.com/meta-horizon-workrooms-discontinued-2026">Meta discontinues Horizon Workrooms</a> and <a href="https://www.roadtovr.com/spatial-social-xr-enterprise-pivot/">Spatial closes its Creator platform</a> (Road to VR).</li>
+<li><a href="https://pokristensson.com/pubs/BienerEtAlTVCGISMAR2022.pdf">Biener et al., a week of full-time VR work (IEEE TVCG, 2022)</a>.</li>
+<li><a href="https://ar5iv.labs.arxiv.org/html/2006.02371">Moldon, Strohmaier and Wachs, how GitHub&rsquo;s streak counter changed behaviour (ICSE 2021)</a>.</li>
+<li><a href="https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf">Deci, Koestner and Ryan, extrinsic rewards and intrinsic motivation (1999)</a>.</li>
+<li><a href="https://arxiv.org/abs/2304.03442">Generative Agents (Park et al., 2023)</a>: why agents in shared worlds need memory, provenance and visible limits.</li>
+</ul>
+  </div>
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

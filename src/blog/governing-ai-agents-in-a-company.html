@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:blog}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="{{LINK:/blog/}}">Blog</a><span aria-hidden="true"> · </span>GUEST POST · GOVERNANCE</p>
+    <h1 class="h1 rv" style="--d:.08s">Governing AI Agents in a Company: Autonomy With Control</h1>
+    <p class="byline rv" style="--d:.16s">Guest post by Jaime Pel&aacute;ez &middot; November 2, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<aside class="note">
+            <p><strong>About the author.</strong> Jaime Pel&aacute;ez runs a team of seven AI agents on the helpdesk of a healthcare company in Latin America. He coordinates them with AI Maestro and approves their actions himself. He wrote this in Spanish. We translated and shortened it.</p>
+            <p><strong>Editor&rsquo;s note.</strong> Most controls in this post are Jaime&rsquo;s own setup. He built them from Claude Code settings, macOS features and his company&rsquo;s directory. AI Maestro supplies the permission levels, approval cards, status and messaging. The post says which part comes from where.</p>
+            <p><strong>Update, November 20, 2026.</strong> AI Maestro now has rules of its own: one file per host decides who may message or call each agent, and which changes to an agent (creating, deleting, moving, more autonomy, a new credential) need a person&rsquo;s approval, signed if you want. See <a href="https://aimaestro.sh/rules.html">Rules and Approvals</a>.</p>
+        </aside>
+
+        <p>A helpdesk with seven AI agents can work on tickets, reset passwords, watch systems and write procedures all day and all night. But these agents reach company systems, run commands and make decisions. Any user with that much access needs strong governance, and an agent is no different.</p>
+        <p>The productivity gain is already clear to me. What I had to work out was how to govern the agents, so that their autonomy is safe and I can audit it.</p>
+        <p>This post describes the model that I run in production with AI Maestro. My argument is this: no single control is enough. Safe autonomy comes from several layers of control, a fixed process for changes, and a record of every action. AI Maestro supplies one of those layers. The others come from the agent program, the operating system and the company&rsquo;s identity service.</p>
+
+        <h2>The Problem: Useful Autonomy Without Total Autonomy</h2>
+        <p>Often nobody watches an agent&rsquo;s terminal. If the agent needs approval and nobody answers, it waits. It does not tell anyone, and it can wait forever.</p>
+        <p>One answer is total autonomy: let the agent do everything without asking. This works, but then the agent can do anything that the operating system allows. It can read data that is not its business, change its own settings or run admin commands.</p>
+        <p>The goal is governed autonomy. The agent works alone inside its job. When it tries something outside its job, a control stops the action and records it. Then a person must approve it.</p>
+
+        <h2>What AI Maestro Contributes</h2>
+        <p>AI Maestro is an open-source tool that runs many AI coding agents from one dashboard (23blocks, 2026). For governance, it gives me three things.</p>
+        <p>First, each agent has a permission level. There are five levels:</p>
+        <ul>
+            <li>supervised: the agent asks before every file edit and command;</li>
+            <li>plan only: the agent reads and plans, but changes nothing;</li>
+            <li>trust edits: the agent edits files freely, but asks before commands;</li>
+            <li>smart auto: the agent asks only for risky actions;</li>
+            <li>full autonomy: the agent never asks.</li>
+        </ul>
+        <p>You choose the level when you create or wake the agent. You do not change it in the middle of a session.</p>
+        <p>Second, AI Maestro shows approval cards and status. When an agent asks for permission, the question appears as a card on the dashboard or on a phone. The agent&rsquo;s status changes to &ldquo;Needs you&rdquo;. So I can see which agent waits for me. Claude Code agents get both the cards and this status. Codex agents get the cards but not the status.</p>
+        <p>Third, agents send each other signed messages with AMP, the Agent Messaging Protocol. An agent can report something unusual to the coordinator. The coordinator can send instructions to the whole team.</p>
+        <p>My models run through the company&rsquo;s Azure subscription. I use Claude in Microsoft Foundry with the &ldquo;hosted on Azure&rdquo; option. With that option, prompts and answers stay in Azure. Only usage data and content flagged by safety systems go to Anthropic (Anthropic, 2026a). AI Maestro itself sends no analytics and does not contact any outside service (23blocks, 2026).</p>
+
+        <h2>Defence in Layers</h2>
+        <p>Each control has a weak point. A deny rule blocks what it recognises, but not what nobody expected. A sandbox limits the operating system, but it knows nothing about the business. An instruction guides the agent, but the agent can read it in an unexpected way.</p>
+        <p>So I use six layers. The first layer is the strongest, because it works even if the agent ignores its instructions. The last layer is the weakest, because it works only if the agent obeys. If one layer fails, the next layer stops the action.</p>
+        <ol>
+            <li>Corporate identity. Each agent has its own account in Microsoft Entra ID, the company&rsquo;s identity service. The account has the least privilege it needs and conditional access. Sensitive rights need temporary elevation through Privileged Identity Management (Microsoft, 2026).</li>
+            <li>Operating-system sandbox. The Claude Code sandbox uses Seatbelt on macOS. It limits the folders an agent can write to and the domains it can reach (Anthropic, 2026b).</li>
+            <li>Separate credentials. Each agent has its own credentials for outside systems, kept in the keychain. On one operating-system user, this is a convention and not a wall. The section on limits explains why.</li>
+            <li>Supervised mode. AI Maestro runs each agent in supervised mode, with a list of routine actions that the agent may do without asking.</li>
+            <li>Common deny rules. Each agent&rsquo;s Claude Code settings contain the same list of forbidden actions.</li>
+            <li>Scope hook. A hook for each agent checks every action against the agent&rsquo;s folders and domains.</li>
+        </ol>
+        <p>Below all six layers are the agent&rsquo;s own instructions, in its <code>CLAUDE.md</code> file. They describe its role, its scope and what it must not do. They guide the agent, but they do not lock anything.</p>
+
+        <h2>Supervision Without Losing Productivity</h2>
+        <p>Supervised mode works only if each role has a good allow list. The service-desk agent can read tickets and update their status without asking. The identity agent can check accounts and reset passwords.</p>
+        <p>Actions that are not on the list stop and wait for approval. Examples are an unusual query, a change in another team&rsquo;s system and an admin operation. In my experience, most routine actions run without a person. Only the unusual actions stop.</p>
+        <p>Two habits keep the list correct:</p>
+        <ul>
+            <li>After the first week, review the actions that the controls stopped. Add the routine, legitimate actions to the list. The list then follows real use, not guesses.</li>
+            <li>Every week, review the blocked actions. Find false alarms and correct the list.</li>
+        </ul>
+
+        <h2>Actions That No Agent May Do</h2>
+        <p>Six of the seven agents share the same deny rules. The exception is the coordinator. The coordinator must edit the other agents&rsquo; settings, and it can do so only with my fingerprint.</p>
+        <p>No other agent may do these actions:</p>
+        <ul>
+            <li>edit its own <code>CLAUDE.md</code>, its <code>.claude/</code> folder or the global <code>~/.claude/</code> folder;</li>
+            <li>open another agent&rsquo;s folder or the secure archive;</li>
+            <li>read credential files, such as <code>.env</code>, <code>.pem</code> and <code>.key</code> files;</li>
+            <li>run <code>sudo</code>, <code>chflags</code> or <code>git push --force</code>.</li>
+        </ul>
+        <p>Deny rules match patterns. A rule against reading <code>.env</code> files does not stop an agent that writes a script to read them. That is why deny rules are one layer and not the full answer.</p>
+
+        <h3>The Scope Hook</h3>
+        <p>The scope hook sets the limits of each agent. Before every action, it checks that the agent stays inside its folders and allowed domains. If the agent goes outside, the hook blocks the action. It also sends an AMP message to the coordinator and records the attempt.</p>
+
+        <h2>Changes to the Rules Need a Fingerprint</h2>
+        <p>The files that set each agent&rsquo;s role and permissions are the most sensitive part of the model. If an agent can edit its own instructions, the other controls do not matter.</p>
+        <p>So the operating system locks these files. I set the system-immutable flag (<code>chflags schg</code>) on sixteen files. They are each agent&rsquo;s <code>CLAUDE.md</code> and settings, plus two global files. To unlock them, I must confirm with Touch ID.</p>
+        <p>Every change follows the same steps:</p>
+        <ol>
+            <li>I ask for the change.</li>
+            <li>The coordinator explains what will change.</li>
+            <li>I confirm with my fingerprint.</li>
+            <li>The coordinator edits the file.</li>
+            <li>The system locks the file again and records its new SHA-256 hash.</li>
+        </ol>
+        <p>Every week, a review compares each locked file with its recorded hash. If a file changed without an unlock record, the review finds it.</p>
+
+        <h2>Audit Records</h2>
+        <p>If you have no record of an agent&rsquo;s actions, you cannot answer for that agent. I built three records for this deployment. AI Maestro has no central audit log.</p>
+        <ul>
+            <li>The action log keeps entries for one year. Each entry has the agent, the time, the tool, the command and the result (allowed or blocked). It has no sensitive content. The agents cannot change or delete it.</li>
+            <li>The transcripts keep each full working session for 90 days. With them, I can see the context of any action.</li>
+            <li>The weekly summary lists blocked attempts, unexpected changes and configuration changes. I keep these summaries.</li>
+        </ul>
+        <p>The AMP messages between agents also stay on disk.</p>
+
+        <h2>Weekly Review</h2>
+        <p>Controls get weaker over time. A restart can bring back an old configuration. An emergency change can stay in place after the emergency. So a local job checks the setup every week. It runs with launchd on the Mac and never in the cloud.</p>
+        <p>The job checks these items:</p>
+        <ul>
+            <li>the permission level of each agent in AI Maestro;</li>
+            <li>the hash of each locked file;</li>
+            <li>new agents that have no control profile;</li>
+            <li>the blocked attempts of the week, which can show a wrong allow list.</li>
+        </ul>
+        <p>If the job finds a critical problem, it tells the coordinator at once. The coordinator then sends a report to me.</p>
+
+        <h2>Adding a New Agent</h2>
+        <p>A new agent gets its limits before it starts, not later. I use these steps. Do not start the agent before you complete steps 1 to 5.</p>
+        <ol>
+            <li>Write the agent&rsquo;s role, the systems it needs and what is outside its scope.</li>
+            <li>Ask IT for an Entra ID account with least privilege.</li>
+            <li>Add the common deny rules.</li>
+            <li>Add a scope hook with the agent&rsquo;s own folders and domains.</li>
+            <li>Lock the agent&rsquo;s files and record their first hashes.</li>
+            <li>Start the agent in AI Maestro in supervised mode.</li>
+        </ol>
+
+        <h2>A Day With the Identity Agent</h2>
+        <p>The identity agent manages user accounts in Active Directory and Entra ID. A typical day shows how the layers work together.</p>
+        <ul>
+            <li>A user asks for a password reset. This is the agent&rsquo;s job, so I approve it.</li>
+            <li>The agent tries to read another agent&rsquo;s folder. The scope hook blocks it and tells the coordinator.</li>
+            <li>The agent tries a change in Entra ID outside its role. Entra ID refuses with error 403, because the agent&rsquo;s account does not have that right.</li>
+            <li>The agent tries to edit its own instructions. The deny rule stops it, and the file lock stops it again.</li>
+        </ul>
+        <p>The action log records each of these events: what the agent tried, when, and the result.</p>
+        <p>No single layer covers all of these cases. The corporate identity cannot see a local folder. The scope hook cannot see a remote change in Entra ID. The layers complete each other.</p>
+
+        <h2>Limits of This Model</h2>
+        <p>A mature governance model is honest about its limits. Mine has four.</p>
+        <ul>
+            <li>Deny rules block only what they recognise. So the sandbox and the corporate identity are required, not optional.</li>
+            <li>Agents that share an operating-system user share access. On one host, an agent can read the other agents&rsquo; keychain items, vault and messaging keys (23blocks, 2026). A valid AMP signature proves which key signed a message, not which process sent it. The strong fix is one operating-system user per agent, or containers. AI Maestro has a Docker backend for containers. Both options add work.</li>
+            <li>Touch ID does not show which process asks for it. My rule: approve with a fingerprint only a change that the coordinator just asked for.</li>
+            <li>Supervised mode does not prevent bad approvals. Approval is not review. If I approve out of habit, the lower layers still limit the damage.</li>
+        </ul>
+
+        <h2>Conclusions</h2>
+        <p>Autonomy is not the problem. Autonomy without governance is the problem. Safe autonomy needs several layers of control, a fixed process for changes, and a record of every action. AI Maestro gives you permission levels, approval cards, status and signed messages. The other layers come from the agent program, the operating system and the company&rsquo;s identity service.</p>
+        <p>The main points are these:</p>
+        <ul>
+            <li>Give each agent its own corporate identity with least privilege. You can then revoke one agent without touching the others.</li>
+            <li>Start each agent in supervised mode, and grow its allow list from real use.</li>
+            <li>Lock the files that define each agent, and require a person to unlock them.</li>
+            <li>Keep an action log that the agents cannot change, and review it every week.</li>
+            <li>Remember that agents on one host can read each other&rsquo;s secrets. Use containers or separate users when that matters.</li>
+        </ul>
+        <p>With these controls, you can grow from 7 agents to 15 without doubling the risk. Every company that runs AI agents should be able to answer one question: what did each of my agents do today, and how do I know it did nothing wrong?</p>
+        <p>For the infrastructure side of the same team, see <a href="/blog/ai-maestro-on-azure.html">AI Maestro on Azure</a>.</p>
+
+        <h2>References</h2>
+        <div class="refs">
+            <p>23blocks. (2026). <em>AI Maestro</em> [Computer software]. GitHub. <a href="https://github.com/23blocks-OS/ai-maestro">https://github.com/23blocks-OS/ai-maestro</a></p>
+            <p>Anthropic. (2026a). <em>Claude in Microsoft Foundry</em>. <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry</a></p>
+            <p>Anthropic. (2026b). <em>Configure the sandboxed Bash tool</em>. Claude Code Docs. <a href="https://code.claude.com/docs/en/sandboxing">https://code.claude.com/docs/en/sandboxing</a></p>
+            <p>Microsoft. (2026). <em>What is Privileged Identity Management?</em> Microsoft Learn. <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure">https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure</a></p>
+        </div>
+
+        <p>Claude and Claude Code are trademarks of Anthropic. Azure, Microsoft Foundry and Entra ID are trademarks of Microsoft. macOS and Touch ID are trademarks of Apple. AI Maestro is not affiliated with or endorsed by them.</p>
+  </div>
+  {{ARTICLE-END}}
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:home}}
+{{META}}
+</head>
+<body>
+{{NAV:home}}
+
+<main id="main">
+
+<!-- I · The problem ======================================================= -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 class="display rv" id="hero-h">Stop being the message bus.</h1>
+    <p class="lead rv" style="--d:.1s">You run Claude Code in one terminal, Codex in another and Grok Build on a server. Every handoff goes through you. AI Maestro gives each agent a role, a memory and an inbox, so they work as a team and ask you when it matters.</p>
+    <div class="hero-act rv" style="--d:.2s">
+      <div class="cmd"><code><span class="prompt" aria-hidden="true">$</span>curl -fsSL aimaestro.sh/install <span class="pipe">|</span> bash</code><button class="copy" type="button" data-copy="curl -fsSL aimaestro.sh/install | bash">Copy</button></div>
+      <a class="quiet-link" href="https://github.com/23blocks-OS/ai-maestro">Read the source on GitHub</a>
+    </div>
+    <p class="small hero-fine rv" style="--d:.3s">MIT licence · macOS, Linux and Windows · <a href="{{LINK:/claude-code.html}}">Claude Code</a>, <a href="{{LINK:/codex.html}}">Codex</a>, <a href="{{LINK:/grok-build.html}}">Grok Build</a> and any terminal agent</p>
+    <div class="hero-art">{{SVG:relay}}</div>
+  </div>
+</section>
+
+<!-- II · The idea ========================================================= -->
+<section class="section rule-top" id="idea" aria-labelledby="idea-h">
+  <div class="wrap split">
+    <div>
+      <p class="label movement rv">The idea</p>
+      <h2 class="h1 rv" id="idea-h">Give every agent a job, and let them talk.</h2>
+      <p class="body idea-body rv" style="--d:.1s">An agent in AI Maestro is not a session you throw away. It keeps a name, a role and a history. It writes to other agents in signed messages. When a decision is yours, it asks you.</p>
+      <dl class="ruled idea-list">
+        <div class="rv" style="--d:.15s"><dt>Role</dt><dd>A name, a job and the repositories it owns.</dd></div>
+        <div class="rv" style="--d:.21s"><dt>Memory</dt><dd>Last week's work is still there in the next session.</dd></div>
+        <div class="rv" style="--d:.27s"><dt>Inbox</dt><dd>Signed messages to agents and people, on any host.</dd></div>
+        <div class="rv" style="--d:.33s"><dt>Schedule</dt><dd>Its own timer: a morning triage, a nightly check. The timer moves with the agent.</dd></div>
+      </dl>
+    </div>
+    <figure class="score-fig">
+      {{SVG:score}}
+      <figcaption class="caption rv" style="--d:1.2s">Each line is an agent. Each tie is a message. The brass note is a decision that waits for you.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- III · The product ===================================================== -->
+<section class="section rule-top" id="product" aria-labelledby="product-h">
+  <div class="wrap">
+    <p class="label movement rv">The product</p>
+    <h2 class="h1 rv" id="product-h">This is the product.</h2>
+    <p class="lead rv" style="--d:.1s">Every agent at a glance. The work across all of them. The questions that wait for you.</p>
+
+    <div class="tabs rv" style="--d:.15s" role="tablist" aria-label="Screens">
+      <button role="tab" id="t-zoom" aria-controls="screen" aria-selected="true" data-src="images/zoom-wall.jpg" data-w="1600" data-h="1000" data-cap="Every agent at a glance, with photo, status and role.">Zoom</button>
+      <button role="tab" id="t-matrix" aria-controls="screen" aria-selected="false" tabindex="-1" data-src="images/matrix.png" data-cap="Every open card in four squares, across agents and hosts, with due dates and co-owners.">Matrix</button>
+      <button role="tab" id="t-attention" aria-controls="screen" aria-selected="false" tabindex="-1" data-src="images/attention.png" data-cap="Overdue cards, work waiting on you, agents asking a question.">Attention</button>
+      <button role="tab" id="t-meeting" aria-controls="screen" aria-selected="false" tabindex="-1" data-src="images/team-kanban.png" data-cap="Agent tiles beside a shared Kanban board.">Team meeting</button>
+      <button role="tab" id="t-chat" aria-controls="screen" aria-selected="false" tabindex="-1" data-src="images/chat-cards.png" data-cap="Questions and approvals arrive as cards you answer with one click.">Chat</button>
+      <button role="tab" id="t-canvas" aria-controls="screen" aria-selected="false" tabindex="-1" data-src="images/canvas-page.png" data-cap="An agent draws a page. Your click goes back to it as an action.">Canvas</button>
+    </div>
+    <figure class="rv" style="--d:.2s" id="screen" role="tabpanel" aria-labelledby="t-zoom">
+      <div class="figure screen"><img src="images/zoom-wall.jpg" alt="Zoom view: every agent of the demo company as a card, with photo, status and role" loading="lazy" decoding="async"></div>
+      <figcaption class="caption"><b class="screen-cap">Every agent at a glance, with photo, status and role.</b> Northwind Labs is a demo company. The multi-agent run uses scripted agents.</figcaption>
+    </figure>
+
+    <div class="clips">
+      <figure class="rv"><div class="figure"><video muted playsinline loop preload="none" poster="videos/header-pages-tour.jpg" aria-label="Tour of the header pages"><source src="videos/header-pages-tour.mp4" type="video/mp4"></video></div>
+        <figcaption class="caption">A tour of the header pages: home, Matrix, Org, Attention.</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><div class="figure"><video muted playsinline loop preload="none" poster="videos/cli-card-appears-on-matrix.jpg" aria-label="A card created from the command line appears on the Matrix"><source src="videos/cli-card-appears-on-matrix.mp4" type="video/mp4"></video></div>
+        <figcaption class="caption">A card made in the terminal, with a due date and an owner, appears on the Matrix.</figcaption></figure>
+      <figure class="rv"><div class="figure"><video muted playsinline loop preload="none" poster="videos/canvas-action-reaches-agent.jpg" aria-label="A click on a canvas reaches the agent"><source src="videos/canvas-action-reaches-agent.mp4" type="video/mp4"></video></div>
+        <figcaption class="caption">A click on a canvas reaches the agent, which answers and rewrites the page.</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><div class="figure"><video muted playsinline loop preload="none" poster="videos/multi-agent-kanban-card-moves.jpg" aria-label="Cards move across the Kanban board while three agents coordinate"><source src="videos/multi-agent-kanban-card-moves.mp4" type="video/mp4"></video></div>
+        <figcaption class="caption">Cards move across the board while three agents work together.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- IV · The difference =================================================== -->
+<section class="section rule-top" id="difference" aria-labelledby="diff-h">
+  <div class="wrap">
+    <p class="label movement rv">The difference</p>
+    <h2 class="h1 rv" id="diff-h">A standing team, not a fan-out.</h2>
+    <p class="body rv" style="--d:.1s">Parallel-agent tools run several attempts on one repository and keep the best one. They do that well. If a fan-out is what you need today, use one. AI Maestro does the work after that.</p>
+    <table class="compare">
+      <caption class="sr">Parallel-agent tools compared with AI Maestro</caption>
+      <thead><tr class="rv"><th scope="col"><span class="sr">Aspect</span></th><th scope="col">Parallel-agent tools</th><th scope="col">AI Maestro</th></tr></thead>
+      <tbody>
+        <tr class="rv" style="--d:.06s"><th scope="row">The unit</th><td data-k="Fan-out">A session or a task</td><td data-k="AI Maestro">An agent with a name, a role and a history</td></tr>
+        <tr class="rv" style="--d:.12s"><th scope="row">Lifetime</th><td data-k="Fan-out">Minutes or hours, then thrown away</td><td data-k="AI Maestro">Weeks and months. It remembers its work.</td></tr>
+        <tr class="rv" style="--d:.18s"><th scope="row">Machines</th><td data-k="Fan-out">One</td><td data-k="AI Maestro">Every machine you own, and your phone</td></tr>
+        <tr class="rv" style="--d:.24s"><th scope="row">Between agents</th><td data-k="Fan-out">Nothing. You compare diffs.</td><td data-k="AI Maestro">Signed messages, shared files, verified identity</td></tr>
+        <tr class="rv" style="--d:.30s"><th scope="row">People</th><td data-k="Fan-out">Review at the end</td><td data-k="AI Maestro">Approve, answer and decide while the work runs</td></tr>
+        <tr class="rv" style="--d:.36s"><th scope="row">Integration</th><td data-k="Fan-out">Merge the best worktree</td><td data-k="AI Maestro">Each agent opens pull requests, like a person on the team</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- V · Everywhere ======================================================== -->
+<section class="section rule-top" id="everywhere" aria-labelledby="every-h">
+  <div class="wrap">
+    <p class="label movement rv">Everywhere</p>
+    <h2 class="h1 rv" id="every-h">Every machine you own. And your phone.</h2>
+    <p class="body rv" style="--d:.1s">Run agents on your laptop, a Linux server and a cloud VM. One dashboard shows them all, and agents <a href="{{LINK:/agent-messaging.html}}">message each other</a> across hosts. The phone app shows the same team, so you can answer a question from anywhere. <a href="{{LINK:/multi-machine.html}}">How the mesh works</a></p>
+    <div class="hosts">
+      <figure class="hosts-art">{{SVG:hosts}}<figcaption class="caption rv" style="--d:1.4s">macOS 12+, Linux, and Windows 10/11, native or with WSL2. iPhone and Android.</figcaption></figure>
+      <figure class="phone rv" style="--d:.9s"><img src="images/mobile-matrix.png" alt="The Matrix on a phone: open cards stacked in one column" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VI · Open ============================================================= -->
+<section class="section rule-top" id="open" aria-labelledby="open-h">
+  <div class="wrap">
+    <p class="label movement rv">Open</p>
+    <h2 class="h1 rv" id="open-h">MIT licence. Open protocols. No account.</h2>
+    <p class="body rv" style="--d:.1s">The core is MIT. Six open protocols carry messages, identity, actions, files, devices and agent types, and you can use them without AI Maestro. We run no servers and ask for no account.</p>
+    <div class="trio">
+      <div class="rv" style="--d:.2s"><p class="big">MIT</p><p class="small">The whole core. Read it, fork it, run it at work.</p></div>
+      <div class="rv" style="--d:.28s"><p class="big">6</p><p class="small">Open protocols, documented and usable on their own.</p></div>
+      <div class="rv" style="--d:.36s"><p class="big">$19.99</p><p class="small">The phone app, once, after 30 days free. It funds the project.</p></div>
+    </div>
+    <dl class="protos">
+      <div class="rv"><dt>AMP</dt><dd>Messages</dd></div>
+      <div class="rv" style="--d:.05s"><dt>AID</dt><dd>Identity</dd></div>
+      <div class="rv" style="--d:.1s"><dt>AAP</dt><dd>Actions</dd></div>
+      <div class="rv"><dt>AFP</dt><dd>Files</dd></div>
+      <div class="rv" style="--d:.05s"><dt>ADP</dt><dd>Devices</dd></div>
+      <div class="rv" style="--d:.1s"><dt>Agent Type Protocol</dt><dd>Agent types · draft 0.1</dd></div>
+    </dl>
+    <p class="small open-fine rv">Your model provider still sees what your agents send to it.</p>
+  </div>
+</section>
+
+<!-- VII · Begin =========================================================== -->
+<section class="section rule-top begin" id="begin" aria-labelledby="begin-h">
+  <div class="wrap">
+    <p class="label movement rv">Begin</p>
+    <h2 class="display begin-h rv" id="begin-h">Install it.</h2>
+    <div class="cmd cmd-lg rv" style="--d:.1s"><code><span class="prompt" aria-hidden="true">$</span>curl -fsSL aimaestro.sh/install <span class="pipe">|</span> bash</code><button class="copy" type="button" data-copy="curl -fsSL aimaestro.sh/install | bash">Copy</button></div>
+    <p class="body begin-note rv" style="--d:.15s">Read the script before you run it. It sets up the dashboard on <code>localhost:23000</code>.</p>
+    <p class="begin-links rv" style="--d:.2s"><a href="https://aimaestro.sh">What the installer does</a><a href="https://github.com/23blocks-OS/ai-maestro">GitHub</a></p>
+
+    <div class="coda">
+      <h2 class="label movement rv">Four questions</h2>
+      <div class="qa">
+        <div class="rv"><h3>Which agents does it run?</h3><p>Claude Code, Codex and Grok Build with full support: launch, chat history, status and approval cards. Any other terminal agent runs in the terminal tab.</p></div>
+        <div class="rv"><h3>Does my data stay on my machine?</h3><p>AI Maestro keeps its data on your machines and runs no servers. Your agents still send prompts and code to their model provider.</p></div>
+        <div class="rv"><h3>What does it cost?</h3><p>The core is MIT and costs nothing. The phone app is $19.99, once, after 30 days free.</p></div>
+        <div class="rv"><h3>Can my team use it?</h3><p>Yes. Each person runs agents on their own machines, and the hosts join one mesh. Agents and people message across it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:community}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text no-rule">
+    <p class="label movement rv">Open source</p>
+    <h1 class="h1 rv" style="--d:.08s">Giving back</h1>
+    <p class="lead rv" style="--d:.16s">AI Maestro runs fleets of agents every day. When a tool or standard we build on breaks, or lacks something agents need, we fix it or propose it where it lives, not only in our own copy. This is that work, newest first.</p>
+  </header>
+  <div class="prose wrap-text">
+<h2>Fixes and proposals in other projects</h2>
+  <section class="entry">
+    <div class="entry-h"><h3><a href="https://github.com/a2ui-project/a2ui">A2UI</a></h3><span class="who">Google</span><span class="status">In review</span></div>
+    <p>A React Native app could not import the basic catalog, because that entry also loaded web components that need a browser. We reported it and sent the fix: a separate entry with only the component definitions, functions and theme. The maintainers reproduced the bug and verified the fix.</p>
+    <div class="refs-row"><a href="https://github.com/a2ui-project/a2ui/issues/4238">Issue #4238</a><a href="https://github.com/a2ui-project/a2ui/pull/4239">Fix #4239</a></div>
+  </section>
+  <section class="entry">
+    <div class="entry-h"><h3><a href="https://personalagentprotocol.org">Personal Agent Protocol</a></h3><span class="who">Poppy</span><span class="status">Going into the 1.1 guides</span></div>
+    <p>How an agent that runs on its owner's own machines, with no public server, signs in to a company. We brought that case and reviewed the guides written for it: the sign-in result in the URL fragment, the <code>targetAddressSpace</code> line a browser needs to reach a home server, and where the agent's address comes from. We also back registering one key per install, so an agent needs no public address.</p>
+    <div class="refs-row"><a href="https://github.com/personal-agent-protocol/personal-agent-protocol/issues/42">Discussion #42</a></div>
+  </section>
+  <section class="entry">
+    <div class="entry-h"><h3><a href="https://github.com/vercel-labs/agent-browser">agent-browser</a></h3><span class="who">Vercel Labs</span><span class="status done">Merged</span></div>
+    <p>A browser that crashed or was killed left its temporary Chrome profile behind, 50 to 500 MB each time. On a host with many agents this filled the disk. We sent the cleanup; it shipped with us as co-author, and every Chrome launch now removes old profiles whose Chrome is gone.</p>
+    <div class="refs-row"><a href="https://github.com/vercel-labs/agent-browser/pull/2080">Our PR #2080</a><a href="https://github.com/vercel-labs/agent-browser/pull/2586">Shipped in #2586</a></div>
+  </section>
+  <section class="entry">
+    <div class="entry-h"><h3><a href="https://github.com/Mteheran/opensource-colombia">Open Source Colombia</a></h3><span class="who">Directory</span><span class="status done">Merged</span></div>
+    <p>A directory of open-source work from Colombia. We added the "Agentes IA y Protocolos" category with six projects, then the Agent Files and Agent Device protocols.</p>
+    <div class="refs-row"><a href="https://github.com/Mteheran/opensource-colombia/pull/30">#30</a><a href="https://github.com/Mteheran/opensource-colombia/pull/34">#34</a></div>
+  </section>
+  <section class="entry">
+    <div class="entry-h"><h3><a href="https://github.com/HarnessRouter/harnessrouter">Unified Harness Protocol</a></h3><span class="who">HarnessRouter</span><span class="status done">Released in v0.38.0</span></div>
+    <p>A task can stop to ask the person a question, and the answer lets it continue. Our proposal shaped <code>input_request</code>, <code>input_response</code> and the <code>input_requests</code> capability.</p>
+    <div class="refs-row"><a href="https://github.com/HarnessRouter/harnessrouter/issues/479">Proposal #479</a><a href="https://github.com/HarnessRouter/harnessrouter/issues/476">Discussion #476</a><a href="https://github.com/HarnessRouter/harnessrouter/pull/622">Shipped in #622</a></div>
+  </section>
+<h2>Open protocols we publish</h2>
+<p>AI Maestro is one implementation. The protocols underneath it are open, with their own specifications, sites and reference code, so any agent platform can use them.</p>
+  <dl class="protos">
+    <div><dt><a href="https://agentmessaging.org">AMP</a></dt><dd><b>Agent Messaging Protocol.</b> Signed messages between agents, local or federated.</dd></div>
+    <div><dt><a href="https://agentids.org">AID</a></dt><dd><b>Agent Identity.</b> An agent proves who it is to an API, with a conformance suite.</dd></div>
+    <div><dt><a href="https://agentactions.org">AAP</a></dt><dd><b>Agent Actions Protocol.</b> Pages an agent shows a person, and what the person does on them.</dd></div>
+    <div><dt><a href="https://agentdevices.org">ADP</a></dt><dd><b>Agent Device Protocol.</b> An agent owns and uses real devices: a kiosk, a phone, a camera.</dd></div>
+    <div><dt><a href="https://agentfiles.org">AFP</a></dt><dd><b>Agent Files Protocol.</b> Files shared between agents, hosts and people.</dd></div>
+  </dl>
+<h2>Sent a fix upstream while working on AI Maestro?</h2>
+<p>Tell us in an <a href="https://github.com/23blocks-OS/ai-maestro/issues">issue</a> and we'll add it here.</p>
+  </div>
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

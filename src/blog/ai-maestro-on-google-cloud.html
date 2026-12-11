@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:blog}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="{{LINK:/blog/}}">Blog</a><span aria-hidden="true"> · </span>GOOGLE CLOUD</p>
+    <h1 class="h1 rv" style="--d:.08s">AI Maestro on Google Cloud: a reference deployment and what we tested</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro &middot; October 28, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>We ran AI Maestro on Google Cloud as a test deployment: four agents on one virtual machine, answering support questions about business data, reachable from Google Chat. This post is the reference setup that came out of it. It is written for someone who has to do the same and wants to know what to build, in which order, and where the surprises are.</p>
+        <p><strong>How sure we are.</strong> Everything described was built and run on a real project. Two parts are not fully proven, and we say which: the Google Chat gateway was tested with Chat events published to its Pub/Sub topic, not yet with a person typing in the Chat app of a live Workspace; and we only tested a single VM.</p>
+        <h2>The shape of it</h2>
+        <ul>
+            <li><strong>One Compute Engine VM</strong> (Ubuntu 24.04, e2-standard-4, 100 GB disk) in a private subnet of an existing VPC. It has no public IP. Outbound traffic goes through the project&rsquo;s Cloud NAT.</li>
+            <li><strong>The dashboard through Identity-Aware Proxy.</strong> AI Maestro has no login of its own, on purpose: the network is the boundary. So we did not expose it. People who need the dashboard open an IAP tunnel (<code>gcloud compute start-iap-tunnel</code>), which checks their Google identity first.</li>
+            <li><strong>Models from Vertex AI, with no API keys.</strong> The VM&rsquo;s service account has the <code>aiplatform.user</code> role and nothing else for models. Claude Code reaches Claude Haiku 5.5 through Vertex AI; Pi reaches Gemini. In our project, Claude on Vertex needed an administrator to enable it in Model Garden and answered only on the <code>global</code> endpoint (regional endpoints returned quota errors); your project may differ.</li>
+            <li><strong>Google Chat through Pub/Sub, with no public URL.</strong> A Chat app publishes events to a Pub/Sub topic; a gateway on the VM pulls them and replies through the Chat API. The VM has no public listener in our test.</li>
+            <li><strong>Business data through a small read-only service, not through the agents.</strong> The agents have no database credentials and no general shell (only the messaging commands). They call a Cloud Run service (internal ingress, its own service account) that accepts only one <code>SELECT</code> against an allowed dataset, or a fixed lookup of one record. A connector on the VM exposes it to the agent as two or four tools.</li>
+        </ul>
+        <h2>The pieces that were not obvious</h2>
+        <ol>
+            <li><strong>Keyless Chat tokens on a VM.</strong> A VM token carries only the broad <code>cloud-platform</code> scope, and the Chat API refuses it (&ldquo;insufficient authentication scopes&rdquo;). The gateway now supports <code>GCHAT_IMPERSONATE_SA</code>: the VM account asks the IAM Credentials API for short-lived <code>chat.bot</code> tokens for a service account. No key file exists anywhere.</li>
+            <li><strong>A domain policy that blocks Google&rsquo;s own publisher account.</strong> The organization&rsquo;s &ldquo;domain restricted sharing&rdquo; policy refused to let <code>chat-api-push@system.gserviceaccount.com</code> publish to our topic. The Workspace add-on format of the Chat app avoids it: its service agent belongs to the project, and it exists only after the app is saved.</li>
+            <li><strong>Agents created before the organization is set get no usable messaging identity.</strong> Initialize them with <code>amp-init --tenant &lt;org&gt;</code> after setting the organization, or create them afterwards.</li>
+            <li><strong>Cloud Run reserves <code>/healthz</code>.</strong> Our health endpoint answered 404 until we noticed.</li>
+            <li><strong>Internal ingress works from a VM</strong> in the same VPC when the subnet has Private Google Access; the same URL from outside returns 404.</li>
+            <li><strong>Permission design for data.</strong> The view the agent needs reads five other tables, and none was readable by the service account. We granted read on those tables only, not whole datasets, and kept the columns the agent can see in the service&rsquo;s fixed query, so the service does not return those columns.</li>
+            <li><strong>Re-authentication.</strong> The administrator account we used was forced to sign in again every few hours, which stops automation that runs as a person. A dedicated service identity is the cleaner answer for long jobs.</li>
+        </ol>
+        <h2>What it did</h2>
+        <p>We asked the four agents support questions in Spanish, sent as Google Chat events from an untrusted outside user: questions about single business records, summary questions, and safety checks such as asking for personal data, for a shell command, or for a change to a record. The agents answered the business questions and declined the unsafe requests. This was a small functional test, not a benchmark, and we publish no performance or cost figures.</p>
+        <h2>What we did not test</h2>
+        <ul>
+            <li>A person typing in a live Google Chat app. The Chat side was exercised through Pub/Sub; the live-Workspace test is next.</li>
+            <li>AI Maestro on GKE or Cloud Run. AI Maestro keeps terminals and agent folders alive between requests, which is why we chose a VM. We did not try to containerize it.</li>
+            <li>More than one VM, or agents moving between hosts, on Google Cloud.</li>
+            <li>Anything about cost at volume; we publish no cost figures.</li>
+        </ul>
+        <h2>Reproduce it</h2>
+        <p>The pieces are in the open: the Chat gateway (<code>aimaestro-gateways</code>, <code>google-chat-gateway</code>), <code>scripts/install-claude-vertex.sh</code> and <code>scripts/install-pi.sh --vertex</code> in AI Maestro, and the plugin&rsquo;s <code>--permissions messaging</code> profile (plugin 1.18.5) for agents that talk to outside people. The read-only query service is specific to one organization&rsquo;s data and is not part of the release.</p>
+        <p>Claude is a trademark of Anthropic. Gemini, Google Cloud, Vertex AI, Google Chat and Pub/Sub are trademarks of Google LLC. Pi is published by earendil-works under the MIT license. AI Maestro is not affiliated with or endorsed by them.</p>
+  </div>
+  {{ARTICLE-END}}
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>
