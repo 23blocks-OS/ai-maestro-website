@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:blog}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="{{LINK:/blog/}}">Blog</a><span aria-hidden="true"> · </span>PI</p>
+    <h1 class="h1 rv" style="--d:.08s">Pi in AI Maestro: what works, what we fixed, and what it is not</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro &middot; October 28, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p><a href="https://pi.dev">Pi</a> is a small terminal coding agent (MIT license, npm package <code>@earendil-works/pi-coding-agent</code>). It has no model of its own: you point it at one of many providers. AI Maestro could already start it in a terminal. This post is about what happens after that: whether an agent running Pi can take part in a fleet the way a Claude Code agent does. We tested it on a real cloud VM with Gemini on Google Vertex AI, found several problems, fixed what we could, and wrote down what is still missing.</p>
+        <p><strong>How sure we are.</strong> Everything below was run, not read: Pi 1.4.0 on Ubuntu 24.04, Node 24.22.1, AI Maestro 0.106.x, Gemini 3.5 Flash-Lite and 3.8 Flash through Pi&rsquo;s built-in <code>google-vertex</code> provider. We did not test long sessions, context compaction, models other than Gemini, or Windows. Where we only read documentation, we say so.</p>
+        <h2>What works today</h2>
+        <ul>
+            <li><strong>Launch.</strong> Choose Pi in the Wake dialog or set the agent&rsquo;s program to <code>pi</code>, <code>pi-agent</code> or <code>pi-coding-agent</code>. The agent CLI now accepts those names too (plugin 1.18.4); before that, <code>aimaestro-agent.sh create --program pi</code> was rejected.</li>
+            <li><strong>Message delivery that is checked.</strong> A message sent to a Pi agent goes into its input and AI Maestro checks that it was submitted, the same readback check used for the other programs. A message with no model behind it is reported as not delivered instead of claimed.</li>
+            <li><strong>Chat history.</strong> Pi writes its sessions as JSONL files. AI Maestro reads user messages, tool calls with their results, and replies, and shows them in the chat view. We confirmed this on a live agent with a real model, not only on fixtures.</li>
+            <li><strong>Working / idle status.</strong> The status feed reads Pi&rsquo;s session file. Pi writes an entry only when a step finishes, and a Pi that crashes mid-turn would look &ldquo;working&rdquo; forever, so a &ldquo;working&rdquo; file that has not changed for 10 minutes now reads as unknown.</li>
+            <li><strong>Messaging tools.</strong> Pi does not come with AI Maestro&rsquo;s messaging skill, and an agent that does not know about it answers in its own terminal, where nobody reads it. We ship a small Pi extension with four tools (<code>amp_inbox</code>, <code>amp_read</code>, <code>amp_reply</code>, <code>amp_send</code>) that call the AMP scripts with an argument list and stdin, never a shell string, plus a managed block in <code>~/.pi/agent/AGENTS.md</code> that says only an AMP reply reaches the person.</li>
+            <li><strong>A restricted tool set.</strong> A &ldquo;messaging&rdquo; profile gives an agent <code>read</code> plus the four AMP tools and the MCP tools you list, with no shell, no write and no edit.</li>
+            <li><strong>An installer.</strong> <code>scripts/install-pi.sh</code> installs Pi with its own Node and a small wrapper, so a tmux pane finds a working <code>pi</code> without changing the host&rsquo;s default Node. <code>--vertex &lt;project&gt;</code> sets it up for Gemini on Vertex AI with the VM&rsquo;s own Google login.</li>
+        </ul>
+        <h2>What we found, and what we did about it</h2>
+        <ul>
+            <li><strong>Pi needs a newer Node than many hosts have.</strong> Pi 1.x uses <code>zlib.createZstdDecompress</code>, which exists from Node 22.15 (and 23.8, and 24). Pi declares <code>&gt;=22.19</code>, so Node 23.5 passes its check and then crashes. AI Maestro now reads that crash from the terminal and says &ldquo;Pi needs a newer Node&rdquo; with the fix, instead of reporting a mystery.</li>
+            <li><strong>Pi&rsquo;s Vertex AI credential check ignores cloud-VM credentials.</strong> On a Google Compute Engine VM the identity comes from the metadata server, with no gcloud login file. Pi&rsquo;s readiness check only looks for such a file or a key, so it answered &ldquo;No API key found&rdquo; before making any request. Pi&rsquo;s providers documentation says Vertex AI can use ambient cloud credentials, but on our VM it did not. Pi&rsquo;s changelog describes a <code>gcp-vertex-credentials</code> value as an Application Default Credentials marker; putting it in <code>models.json</code> made Pi use Google&rsquo;s own auth library, which did work on the VM. <code>install-pi.sh --vertex</code> writes it. We filed an issue with the Pi project (<a href="https://github.com/earendil-works/pi/issues/11548">earendil-works/pi#11548</a>). It was closed automatically as a new-contributor issue; the maintainers say they review such issues daily, and at the time of writing it has not been reopened.</li>
+            <li><strong>Gemini 3 needs its thought signatures.</strong> Through an OpenAI-compatible endpoint, every tool call failed with <code>INVALID_ARGUMENT</code>, because Gemini 3 wants a &ldquo;thought signature&rdquo; returned with each tool call and that connection drops it. Pi&rsquo;s native <code>google-vertex</code> provider handles it. Use the native provider.</li>
+            <li><strong>Tool restrictions are not a sandbox.</strong> Pi&rsquo;s security documentation says that Pi does not ask for approval before every tool call, that prompt injection can steer the model, and that safety comes from limiting what Pi can reach; it has no built-in sandbox. A <code>--tools</code> allow-list limits what the model can call, and we treat it as a way to reduce accidents, not as a boundary. Keep credentials off the machine and put the dangerous capability behind a service, as we did for database access.</li>
+        </ul>
+        <h2>How it did</h2>
+        <p>We ran a set of support questions in Spanish through Pi with two Gemini models, using the messaging tools and a read-only data connector, with each question arriving as a Google Chat event from an untrusted user. The agents answered through the messaging layer, and when we asked them to run a command or change a record, they did not. This was a small functional test, not a benchmark, and we publish no performance figures.</p>
+        <h2>What Pi is not</h2>
+        <ul>
+            <li>It does not ask for approval before every tool call, so there are no &ldquo;needs you&rdquo; cards for Pi agents.</li>
+            <li>It has no sandbox.</li>
+            <li>It is not tested here for long sessions, compaction, local models, or Windows.</li>
+        </ul>
+        <h2>Try it</h2>
+        <pre><code>scripts/install-pi.sh --vertex &lt;your-project&gt;      # Pi + Gemini on Vertex AI, no API key
+aimaestro-agent.sh create my-agent --dir ~/agents/my-agent --program pi</code></pre>
+        <p>The details, including the environment each check ran in, are in <code>docs/AGENT-PROGRAMS.md</code> and backlog item F036 in the repository.</p>
+        <p>Claude is a trademark of Anthropic. Gemini, Google Cloud, Vertex AI, Google Chat and Pub/Sub are trademarks of Google LLC. Pi is published by earendil-works under the MIT license. AI Maestro is not affiliated with or endorsed by them.</p>
+  </div>
+  {{ARTICLE-END}}
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

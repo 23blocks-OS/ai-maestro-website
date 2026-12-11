@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:page}}
+{{META}}
+</head>
+<body>
+{{NAV:grok}}
+<main id="main">
+
+<!-- Sources: ai-maestro docs/AGENT-PROGRAMS.md (section Grok Build) at 6a00509 (2026-12-10). -->
+<section class="p-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="label movement rv">AI Maestro for Grok Build</p>
+    <h1 class="display rv" id="hero-h" style="--d:.08s">Grok Build agents, on the same team</h1>
+    <p class="lead rv" style="--d:.16s">Grok Build is xAI's open-source terminal coding agent. In AI Maestro it gets live status, approval cards and an inbox, and it works beside your Claude Code and Codex agents.</p>
+    <div class="hero-cmd rv" style="--d:.24s">
+      <div class="cmd"><code><span class="prompt" aria-hidden="true">$</span>curl -fsSL aimaestro.sh/install <span class="pipe">|</span> bash</code><button class="copy" type="button" data-copy="curl -fsSL aimaestro.sh/install | bash">Copy</button></div>
+    </div>
+    <p class="small fine rv" style="--d:.3s">Open source, MIT. Grok Build needs a SuperGrok or X Premium+ subscription.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="setup" aria-labelledby="setup-h">
+  <div class="wrap split">
+    <div>
+      <p class="label movement rv">Set up</p>
+      <h2 class="h2 rv" id="setup-h">Log in once on each machine</h2>
+      <p class="body rv" style="--d:.08s;margin-top:var(--s3)">The Grok login is per machine and interactive, so AI Maestro cannot do it for you. On every host that runs Grok agents, install Grok Build and log in. Then pick Grok Build when you create or wake an agent.</p>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <pre class="block"><code>curl -fsSL https://x.ai/cli/install.sh | bash
+grok login</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label movement rv">How it works</p>
+    <h2 class="h2 rv" id="how-h">Grok reads the same hooks as Claude Code</h2>
+    <div class="cols2">
+      <p class="body rv" style="--d:.08s">Grok Build reads Claude Code's hook settings, so AI Maestro hears its events. That gives Grok agents live status and "needs you", like Claude Code. Approval prompts are read from the terminal screen and shown as cards.</p>
+      <p class="body rv" style="--d:.16s">Unread messages reach a Grok agent through its Stop hook, at the end of a turn. Its chat history is read from its own session files, with live updates.</p>
+    </div>
+    <h3 class="h3 rv" style="margin-top:var(--s6)">Permission modes</h3>
+    <p class="body rv" style="margin-top:8px">The agent's permission setting in AI Maestro becomes a Grok flag.</p>
+    <table class="types support rv">
+      <caption class="sr">AI Maestro permission modes and the Grok Build flags they set</caption>
+      <thead><tr><th scope="col">AI Maestro</th><th scope="col">Grok flag</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Supervised</th><td data-k="Grok flag">No flag</td><td>Grok decides when to ask. By default it does not ask before ordinary shell commands or edits in the project; it asks when its safety rules flag a call, or when you add <code>ask</code> rules in <code>.grok/config.toml</code>.</td></tr>
+        <tr><th scope="row">Full autonomy</th><td data-k="Grok flag"><code>--always-approve</code></td><td>Grok runs every call without asking.</td></tr>
+        <tr><th scope="row">Plan, accept edits, auto</th><td data-k="Grok flag"><code>--permission-mode</code></td><td><code>plan</code>, <code>acceptEdits</code> or <code>auto</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section rule-top" id="limits" aria-labelledby="limits-h">
+  <div class="wrap">
+    <p class="label movement rv">Known limits</p>
+    <h2 class="h2 rv" id="limits-h">What to expect</h2>
+    <dl class="ruled rv" style="margin-top:var(--s5)">
+      <div><dt>A brief false "idle"</dt><dd>When the Stop hook continues a turn, the status can show idle for a moment.</dd></div>
+      <div><dt>No cloud image yet</dt><dd>Cloud and Docker agents have no Grok image. Run Grok agents on a machine where you logged in.</dd></div>
+      <div><dt>Data sharing</dt><dd>Grok asks once whether to share coding data with xAI. AI Maestro leaves that choice to you.</dd></div>
+    </dl>
+    <p class="small rv" style="margin-top:var(--s4)">Other programs: <a href="{{LINK:/claude-code.html}}">Claude Code</a> · <a href="{{LINK:/codex.html}}">Codex CLI</a>.</p>
+  </div>
+</section>
+
+{{BEGIN}}
+</main>
+{{FOOTER}}
+</body>
+</html>

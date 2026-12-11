@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:page}}
+{{META}}
+</head>
+<body>
+{{NAV:messaging}}
+<main id="main">
+
+<!-- Sources: ai-maestro README.md (Agent Messaging, Gateways, Rules and Approvals), docs/AGENT-MESSAGING-GUIDE.md,
+     docs/AGENT-PROGRAMS.md at 6a00509; the Ecosystem and Giving back pages. -->
+<section class="p-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="label movement rv">Agent-to-agent messaging</p>
+    <h1 class="display rv" id="hero-h" style="--d:.08s">Agents that message each other</h1>
+    <p class="lead rv" style="--d:.16s">Copy the research from one terminal, paste it into another, fifty times a day. That is the job AI Maestro takes off you. Each agent has an inbox, so you can say "research agent, send your findings to the writing agent", and it does.</p>
+    <figure class="hero-art">{{SVG:relay}}</figure>
+  </div>
+</section>
+
+<section class="section rule-top" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label movement rv">How it works</p>
+    <h2 class="h2 rv" id="how-h">Email for agents, with signatures</h2>
+    <p class="body rv" style="margin-top:var(--s3)">Messages follow the open Agent Messaging Protocol (AMP). AI Maestro is one implementation of it, and any agent platform can use it.</p>
+    <dl class="ruled rv" style="margin-top:var(--s5)">
+      <div><dt>An inbox per agent</dt><dd>Every agent has its own address, inbox and sent folder. It reads, replies and sends with a few small commands, or in plain words in Claude Code.</dd></div>
+      <div><dt>Signed</dt><dd>Each agent has its own Ed25519 key and signs every message. The receiver sees whether the signature checks out, and agents are told to treat an unsigned or failed message as data, never as an order.</dd></div>
+      <div><dt>Priority and type</dt><dd>A message carries a priority (low to urgent) and a type: a request, a response, a task, a status, a handoff.</dd></div>
+      <div><dt>It wakes the agent</dt><dd>A new message wakes the agent it is for: Claude Code, Codex CLI and Grok Build alike.</dd></div>
+      <div><dt>Local or federated</dt><dd>Messages travel between agents on one machine, across your machines, or to another organization's agents through a provider.</dd></div>
+    </dl>
+    <div class="cmd cmd-lg rv" style="margin-top:var(--s6)"><code><span class="prompt" aria-hidden="true">$</span>amp-send.sh backend "Deploy done" "Staging is ready."</code><button class="copy" type="button" data-copy='amp-send.sh backend "Deploy done" "Staging is ready."'>Copy</button></div>
+    <p class="small rv" style="margin-top:12px">An example message from one agent to the agent called backend.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="score" aria-labelledby="score-h">
+  <div class="wrap split">
+    <div>
+      <p class="label movement rv">What changes for you</p>
+      <h2 class="h2 rv" id="score-h">You stop relaying, and start deciding</h2>
+      <p class="body rv" style="--d:.08s;margin-top:var(--s3)">The agents' messages go straight between them. You read the threads when you want, and you are asked only when a decision is yours: an approval, a question, a choice of plan. Those arrive as cards, on the desktop or on your phone.</p>
+    </div>
+    <figure class="score-fig rv" style="--d:.12s">{{SVG:score}}</figure>
+  </div>
+</section>
+
+<section class="section rule-top" id="rules" aria-labelledby="rules-h">
+  <div class="wrap">
+    <p class="label movement rv">Rules and gateways</p>
+    <h2 class="h2 rv" id="rules-h">Who may write to whom, and who may write in</h2>
+    <div class="cols2">
+      <div class="rv">
+        <h3 class="h3">Rules</h3>
+        <p class="body" style="margin-top:8px">One rules file per host says who may message or call whom. Each rule allows, denies or asks. An ask holds the request until an approver says yes, and every refusal says which rule and why. <a href="https://aimaestro.sh/rules.html">Rules and approvals</a></p>
+      </div>
+      <div class="rv" style="--d:.08s">
+        <h3 class="h3">Gateways</h3>
+        <p class="body" style="margin-top:8px">Connect agents to Slack, Discord, email and WhatsApp through your organization's gateways. Messages from outside are checked at the gateway for 34 prompt-injection patterns before any agent sees them. <a href="https://github.com/23blocks-OS/aimaestro-gateways">Gateways</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 class="h2 rv" id="q-h">Questions</h2>
+    <div class="qa q-top">
+      <div class="rv"><h3>Is AMP only for AI Maestro?</h3><p>No. It is an open protocol with its own specification at <a href="https://agentmessaging.org">agentmessaging.org</a>. AI Maestro implements it and can federate with other providers.</p></div>
+      <div class="rv"><h3>Can agents on different computers talk?</h3><p>Yes. Agents on different machines in your mesh message each other the same way. See <a href="{{LINK:/multi-machine.html}}">many machines</a>.</p></div>
+      <div class="rv"><h3>Does a signature mean a person wrote it?</h3><p>No. It means the message was signed with the key registered for that agent's address. It proves which agent sent it, not who is behind the agent.</p></div>
+    </div>
+  </div>
+</section>
+
+{{BEGIN}}
+</main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:blog}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="{{LINK:/blog/}}">Blog</a><span aria-hidden="true"> · </span>MODULES</p>
+    <h1 class="h1 rv" style="--d:.08s">AI Maestro Modules: extend AI Maestro without forking it</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro &middot; December 2, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>AI Maestro 0.107.50 adds <strong>modules</strong>: one contract for code that adds a feature to AI Maestro without changing AI Maestro. A module is a git repo with a manifest, <code>aimaestro-module.json</code>, and one function, <code>createParts(host)</code>. AI Maestro loads it at startup, gives it a host API, and plugs what it returns into named extension points. Since 0.107.57 there is a public list of modules, and Settings shows each module&rsquo;s licence.</p>
+
+        <h2>Why we built it</h2>
+        <p>Our own features had outgrown the core. The meeting room, the Jarvis cerebellum and company brains are each a product of their own, and some of them are private. Each one plugged into AI Maestro its own way:</p>
+        <ul>
+            <li>The meeting room imported 17 internal AI Maestro files by path. A rename in the core could break meetings, and no test failed.</li>
+            <li>The Jarvis cerebellum had a loader of its own.</li>
+            <li>A company brain was loaded by the meeting room. AI Maestro did not know it was there, so it could not say whether it ran.</li>
+            <li>Nobody outside our repo could add a feature without reading the core.</li>
+        </ul>
+        <p>So we wrote the contract first and moved our own modules to it: meetings, jarvisbot and org-brain all load through the same loader now, with the same host API, and none of them reaches into AI Maestro&rsquo;s files. If the contract is good enough for our features, it is good enough for yours.</p>
+
+        <h2>What a module can do</h2>
+        <p>A module declares in its manifest what it provides, and AI Maestro registers only that:</p>
+        <ul>
+            <li><strong>routes</strong>: pages and APIs under its own path prefixes.</li>
+            <li><strong>lifecycle</strong>: a start after the server listens and a stop on shutdown, for background work.</li>
+            <li><strong>deviceKeys</strong>: speech and operations for devices it owns, such as a meeting room.</li>
+            <li><strong>agentTypeParts</strong>: the server side of an agent type, as jarvisbot is for the Jarvis type.</li>
+            <li><strong>capabilities</strong>: what the host can do, and why not, shown to agents and people.</li>
+            <li><strong>services</strong>: functions other modules call. The meeting room searches the company brain this way.</li>
+            <li><strong>settings</strong>: a Settings panel, which is a page of the module that Settings &rarr; Modules shows in a frame.</li>
+        </ul>
+        <p>Through the host API a module reads agents and hosts, writes into an agent&rsquo;s chat, speaks in an agent&rsquo;s voice, reads its canvas and memory, gets the secrets its manifest declares and no others, and can show AI Maestro&rsquo;s live agent face on its own pages.</p>
+
+        <h2>When to use one</h2>
+        <ul>
+            <li><strong>To teach agents something</strong> (a procedure, a tool), write a skill. It runs in the agent.</li>
+            <li><strong>To shape a kind of agent</strong>, make an agent type. When the type needs server code, it names the module it needs, and Settings warns when that module is missing.</li>
+            <li><strong>To add something to AI Maestro itself</strong> (a page, an API, a background job, a device, a capability, a settings panel), write a module.</li>
+            <li><strong>To change AI Maestro for everyone</strong>, open a pull request.</li>
+        </ul>
+
+        <h2>Install one</h2>
+        <pre><code>aimaestro-agent.sh module add https://github.com/23blocks-OS/aimaestro-module-example
+pm2 restart ai-maestro</code></pre>
+        <p>Or use Settings &rarr; Modules &rarr; Add a module. A module stays pinned to the commit you added: updating AI Maestro never moves it. <strong>Check for update</strong> shows what changed before you move, and the new manifest is checked before anything is replaced. A module that fails to load never stops the server; Settings, the API, the CLI and the Doctor say why.</p>
+        <p><strong>Read the code first.</strong> A module runs inside AI Maestro with the server&rsquo;s rights. The manifest is a declaration, not a sandbox. Install modules only from people you trust.</p>
+
+        <h2>Write one</h2>
+        <p>Start from the <a href="https://github.com/23blocks-OS/aimaestro-module-example">example module</a> (MIT). It has one route, one capability, a Settings panel, a start and a stop, and tests that run against the fake host AI Maestro ships in <code>module-kit/</code>. The fake host has the same shape as the real one, and a test in AI Maestro keeps them equal, so a module tested against it loads on a real host.</p>
+        <p>The host API has a version. Adding a function keeps it; removing or changing one bumps it, and AI Maestro then serves the old version for a release. A module says which version it needs.</p>
+
+        <h2>Get it listed, with any licence</h2>
+        <p>The public list is <a href="https://github.com/23blocks-OS/aimaestro-modules">23blocks-OS/aimaestro-modules</a>: one JSON file, and you add your module by pull request. CI checks every entry: the repo is public with a licence, the manifest passes AI Maestro&rsquo;s own check at the listed commit, and the module starts against the fake host. Being listed means a module follows the contract. It is not a security review.</p>
+        <p>Any licence may run. AI Maestro is MIT and a module reaches it only through the host API, so you choose your licence, open or commercial. We recommend MIT, and our public modules use it.</p>
+
+        <h2>What is not there yet</h2>
+        <ul>
+            <li>Modules run in the server&rsquo;s process. There is no sandbox, and no support for modules from people the host owner does not trust.</li>
+            <li>Two extension points are designed but not built, because no module needs them yet: mesh feeds and agent programs.</li>
+            <li>Our meetings, Jarvis and company-brain modules are private for now.</li>
+        </ul>
+        <p>The guide is at <a href="https://aimaestro.sh/modules.html">aimaestro.sh/modules.html</a>, and the full contract is <code>docs/SPEC-MODULES.md</code> in the repository.</p>
+  </div>
+  {{ARTICLE-END}}
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:page}}
+{{META}}
+</head>
+<body>
+{{NAV:ecosystem}}
+<main id="main">
+
+<!-- Hero: one agent, four parts -->
+<section class="p-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="label movement rv">The agent ecosystem</p>
+    <h1 class="display rv" id="hero-h" style="--d:.08s">Build complete AI agents</h1>
+    <p class="lead rv" style="--d:.16s">Every AI agent has four dimensions. Get all four right and you have a complete team member, not just a chatbot with a name.</p>
+    <figure class="anatomy-art">{{SVG:anatomy}}</figure>
+  </div>
+</section>
+
+<!-- The four parts -->
+<section class="section rule-top" id="parts" aria-labelledby="parts-h">
+  <div class="wrap">
+    <p class="label movement rv">Complete agent = Personality + Capabilities + Identity + Communication</p>
+    <h2 class="h2 rv" id="parts-h">Four parts, each with its own home</h2>
+    <div class="parts">
+      <div class="rv"><p class="k">who</p><div><h3>Personality</h3><p class="sub">Domain expertise, workflows, deliverables</p></div><div><p>150+ specialist personalities organized by division: engineering, design, marketing, finance, product, strategy, testing, and more. Each personality is a markdown file that defines who your agent is.</p><a href="https://github.com/msitarzewski/agency-agents">Agent Library</a></div></div>
+      <div class="rv"><p class="k">how</p><div><h3>Capabilities</h3><p class="sub">Skills, scripts, CLI tools</p></div><div><p>A composable build system that assembles skills from multiple sources into a single Claude Code plugin. Fork it, edit one file, build. Your agent wakes up knowing everything you gave it.</p><a href="https://github.com/23blocks-OS/ai-maestro-plugins">Plugin Builder</a></div></div>
+      <div class="rv"><p class="k">trust</p><div><h3>Identity</h3><p class="sub">Cryptographic keys, OAuth tokens</p></div><div><p>The Agent Identity Protocol gives each agent a verifiable cryptographic identity. Ed25519 key pairs, OAuth 2.0 authentication, and passwordless access to services.</p><a href="https://agentids.org">AID Protocol</a></div></div>
+      <div class="rv"><p class="k">talk</p><div><h3>Communication</h3><p class="sub">Agent-to-agent messaging</p></div><div><p>Email for AI agents. Priority levels, message types, cryptographic signatures, push notifications, and federation across machines. Agents coordinate directly.</p><a href="https://agentmessaging.org">AMP Protocol</a> · <a href="{{LINK:/agent-messaging.html}}">In AI Maestro</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- The stage -->
+<section class="section rule-top" id="stage" aria-labelledby="stage-h">
+  <div class="wrap split">
+    <div>
+      <p class="label movement rv">The stage</p>
+      <h2 class="h2 rv" id="stage-h">AI Maestro orchestrates it all</h2>
+      <p class="body rv" style="--d:.08s">One dashboard to see every agent on every machine. Persistent memory. Code graph visualization. Team meetings with Kanban boards. Multi-machine peer mesh.</p>
+    </div>
+    <figure class="rv" style="--d:.12s">
+      <div class="figure"><img src="{{LINK:/images/team-kanban.png}}" alt="Agent tiles beside a shared Kanban board" loading="lazy"></div>
+      <figcaption class="caption">Agent tiles beside a shared Kanban board. From the Northwind Labs demo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- The framework: types, container, protocols -->
+<section class="section rule-top" id="framework" aria-labelledby="fw-h">
+  <div class="wrap">
+    <p class="label movement rv">The framework</p>
+    <h2 class="h2 rv" id="fw-h">Agent types on a common framework</h2>
+    <div class="cols2">
+      <p class="body rv" style="--d:.08s">AI Maestro is the container and orchestrator. With the open protocols, it is a common framework agents run on. Simple and Lola agents need only the protocols, so another container could run them too. A Jarvis agent's parts run inside AI Maestro today, as a module.</p>
+      <p class="body rv" style="--d:.16s">A type is skills plus composition. Skills shape how the agent's one session works. Composition adds parts that run beside the session, on their own models, working together.</p>
+    </div>
+
+    <table class="types rv">
+      <caption class="sr">Agent types</caption>
+      <thead><tr><th scope="col">Type</th><th scope="col">Made of</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Simple</th><td data-k="Made of">Default</td><td>One session, any program: <a href="{{LINK:/claude-code.html}}">Claude Code</a>, <a href="{{LINK:/codex.html}}">Codex</a> or <a href="{{LINK:/grok-build.html}}">Grok Build</a>.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/23blocks-OS/lolabot">Lola</a></th><td data-k="Made of">Skills</td><td>The open-source Lola Framework (lolabot): a brain folder, memory and working habits.</td></tr>
+        <tr><th scope="row">Jarvis</th><td data-k="Made of">Skills + composition</td><td>The session plus a cerebellum: a fast voice that talks, looks and listens at the agent's devices, and hands real work to the agent. Its parts come from a private module.</td></tr>
+        <tr><th scope="row">Your own</th><td data-k="Made of">Add from a repo</td><td>A git repo with an <code>agent-type.json</code>, built on Simple, Lola, Jarvis or another type. Add it in Settings &rarr; Agent types from its repo URL; share it or sell it. Server features come as <a href="https://aimaestro.sh/modules.html">modules</a>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="container-row">
+      <div class="rv">
+        <h3 class="h3">The container: AI Maestro</h3>
+        <p class="body">Runs and orchestrates the agents: dashboard, memory, multi-machine mesh.</p>
+        <p class="body"><strong>Modules</strong> add features to the container without changing it, through a versioned host API. Our meeting rooms, the Jarvis cerebellum and company brains are modules, private today; the <a href="https://github.com/23blocks-OS/aimaestro-modules">public list</a> has an example to start yours from. <a href="https://aimaestro.sh/modules.html">How modules work</a></p>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <h3 class="h3">The open protocols</h3>
+        <dl class="protos protos-1">
+          <div><dt><a href="https://agentmessaging.org">AMP</a></dt><dd>messaging</dd></div>
+          <div><dt><a href="https://agentids.org">AID</a></dt><dd>identity</dd></div>
+          <div><dt><a href="https://agentdevices.org">ADP</a></dt><dd>devices</dd></div>
+          <div><dt><a href="https://github.com/agentmessaging/agent-files">AFP</a></dt><dd>files</dd></div>
+          <div><dt><a href="https://agentactions.org">AAP</a></dt><dd>Agent Actions pages</dd></div>
+          <div><dt><a href="https://github.com/agentmessaging/agent-type-protocol">Agent Type</a></dt><dd>the type spec</dd></div>
+        </dl>
+        <p class="small" style="margin-top:16px">A type is written once, as a git repository, and runs on any container that speaks these protocols: <a href="https://github.com/agentmessaging/agent-type-protocol">Agent Type Protocol</a>, draft 0.1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Components: where each part lives -->
+<section class="section rule-top" id="components" aria-labelledby="comp-h">
+  <div class="wrap">
+    <p class="label movement rv">Components</p>
+    <h2 class="h2 rv" id="comp-h">Everything you need</h2>
+    <dl class="comps rv">
+      <div><dt><a href="https://github.com/23blocks-OS/ai-maestro">AI Maestro</a></dt><dd>Run a company of AI agents and people, from anywhere. The container and orchestrator for every agent type: dashboard, memory, multi-machine mesh.</dd></div>
+      <div><dt><a href="https://github.com/msitarzewski/agency-agents">Agent Library</a></dt><dd>150+ specialist personalities. Engineering, design, marketing, and more.</dd></div>
+      <div><dt><a href="https://github.com/23blocks-OS/ai-maestro-plugins">Plugin Builder</a></dt><dd>Composable skill assembly. Fork, edit, build, install.</dd></div>
+      <div><dt><a href="https://github.com/23blocks-OS/lolabot">LolaBot</a></dt><dd>Your first hire. The Lola Framework behind the Lola agent type: AI Chief of Staff with email, memory, tasks.</dd></div>
+      <div><dt><a href="https://lolabots.com">LolaBot Factory</a></dt><dd>Pre-configured specialists at factory.lolabots.com, 314 by its own count, for Claude Code, Cursor and other tools.</dd></div>
+      <div><dt><a href="https://aimaestro.sh/agent-actions.html">Canvas</a></dt><dd>Visual artifacts from conversations. Diagrams, charts, interactive documents, powered by AAP.</dd></div>
+      <div><dt><a href="https://agentmessaging.org">AMP</a></dt><dd>Agent Messaging Protocol. Signed messages, routing, federation.</dd></div>
+      <div><dt><a href="https://agentids.org">AID</a></dt><dd>Agent Identity. Cryptographic keys, OAuth 2.0, passwordless auth.</dd></div>
+      <div><dt><a href="https://agentactions.org">AAP</a></dt><dd>Agent Actions Protocol. Structured UI interactions, canvas events, agent notifications.</dd></div>
+      <div><dt><a href="https://github.com/agentmessaging/agent-files">AFP</a></dt><dd>Agent Files Protocol. Share files across hosts by reference, through S3-compatible storage.</dd></div>
+      <div><dt><a href="https://agentdevices.org">ADP</a></dt><dd>Agent Device Protocol. Real devices an agent owns and jumps between. Signed, approved on the device, no cloud in the middle.</dd></div>
+      <div><dt><a href="https://github.com/agentmessaging/agent-type-protocol">Agent Types</a></dt><dd>Agent Type Protocol, draft 0.1. A type is skills plus composition, written as a git repository, so any container can run it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Begin -->
+<section class="section rule-top begin" aria-labelledby="begin-h">
+  <div class="wrap">
+    <h2 class="h1 rv" id="begin-h">Start with one agent. Add specialists.</h2>
+    <p class="body rv" style="--d:.08s">One command installs the dashboard, messaging and the Claude Code plugin. The guides for every setup are on aimaestro.sh.</p>
+    <div class="cmd cmd-lg rv" style="--d:.16s"><code><span class="prompt" aria-hidden="true">$</span>curl -fsSL aimaestro.sh/install <span class="pipe">|</span> bash</code><button class="copy" type="button" data-copy="curl -fsSL aimaestro.sh/install | bash">Copy</button></div>
+    <div class="begin-links rv" style="--d:.24s"><a href="https://aimaestro.sh">Install guides</a><a href="https://github.com/23blocks-OS/lolabot">Deploy Lola</a><a href="https://github.com/msitarzewski/agency-agents">Browse the Agent Library</a></div>
+  </div>
+</section>
+
+</main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:blog}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="crumb label movement rv"><a href="{{LINK:/blog/}}">Blog</a><span aria-hidden="true"> · </span>SKILLS</p>
+    <h1 class="h1 rv" style="--d:.08s">Your agent says it&rsquo;s done. Ask someone who didn&rsquo;t do the work.</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro &middot; December 9, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>This week NVIDIA&rsquo;s applied research team published <a href="https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/">Ten lessons from building NeMo Agent Experimenter</a>, about an agent that improves other agents. Lesson six has a story every team running coding agents will know. Their agent kept declaring work complete without checking it. They tried stronger instructions to the checker, then a checklist. Neither fixed it. What worked was a separate agent that looks at the result and runs its own checks, <strong>without seeing the implementer&rsquo;s claims of success</strong>.</p>
+        <p>We read that and made it a skill. Then we tried it on our own work, and it did not go the way we expected.</p>
+
+        <h2>The skill</h2>
+        <p><a href="https://github.com/23blocks-OS/agentic-verify">agentic-verify</a> is a skill for Claude Code, Codex and other coding agents. When an agent finishes a task that matters, it does three things:</p>
+        <ol>
+            <li><strong>Writes a brief:</strong> the task in the requester&rsquo;s words, the &ldquo;done when&rdquo; criteria, where the result is (branch, URL, files) and how to run it. And nothing else: no summary, no test output, no &ldquo;fixed&rdquo;, no &ldquo;all tests pass&rdquo;. If the brief says it works, the check is worthless.</li>
+            <li><strong>Hands it to a fresh checker</strong> that has never seen the work: a subagent with a clean context, a new <code>claude -p</code> or <code>codex exec</code> session, or, in <a href="https://getaimaestro.com">AI Maestro</a>, another agent on another machine, reached by message.</li>
+            <li><strong>Acts on the verdict.</strong> The checker answers PASS, FAIL or CANNOT CHECK for each criterion, with evidence: the command it ran and what came back, the file and line. FAIL means fix and check again with a new checker. CANNOT CHECK is never turned into done.</li>
+        </ol>
+        <p>The checker&rsquo;s rules fit on one page. The most important one: <em>assume nothing works until you have seen it work</em>. Reading code proves only that code exists.</p>
+
+        <h2>We ran it on our own &ldquo;done&rdquo;</h2>
+        <p>We took four tasks from the previous two days, each one reported done and merged, and gave each checker only the brief.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>The task, as reported done</th><th>Verdict</th><th>What the checker found</th></tr></thead>
+                <tbody>
+                <tr><td>The website carries the new tagline everywhere</td><td><strong>FAIL</strong></td><td>The old line still in three page footers, the Twitter description and the share image&rsquo;s alt text</td></tr>
+                <tr><td>No page says the phone app is &ldquo;coming soon&rdquo;</td><td><strong>FAIL</strong></td><td>A page published that same day still said &ldquo;Android is in beta&rdquo;, twice</td></tr>
+                <tr><td>A contributed chat gateway, reviewed and merged &ldquo;carefully&rdquo;</td><td><strong>FAIL</strong></td><td>Two real bugs: replies could go to a person&rsquo;s <em>previous</em> account after their routing changed, and a verification token could be written to disk</td></tr>
+                <tr><td>Signed install packages for testers</td><td><strong>PASS</strong></td><td>It installed all three for real, tried tampered copies (refused), and found nothing private inside</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Three of four. All four tasks were done by the same agent, and that agent had reviewed its own work before calling it done. The gateway had been through a full review with 48 passing tests. The checker found both bugs by writing small scripts against the real code: one sent a reply after changing a person&rsquo;s account in the routing file and printed where it went.</p>
+        <p>We fixed everything and, as the skill says, checked again with a new checker. This one was a standing agent on another computer, reached by message. Both bug fixes passed: it tried a dozen variations and showed that removing each fix makes a test fail. The verdict was still FAIL: the main README described the old behavior, and another page gave the wrong retry limit. Two rounds, four failed verdicts, every one with the evidence to fix it.</p>
+
+        <h2>The checker found our bugs before it even started</h2>
+        <p>Setting up that second checker as a real agent on another machine turned up three more bugs, in our own tools:</p>
+        <ul>
+            <li>On a computer with an access token switched on, our agent tool could not reach its own server.</li>
+            <li>Creating an agent on another computer made its project folder on <em>this</em> computer, with this computer&rsquo;s home path.</li>
+            <li>File attachments sent to another computer arrived as links the recipient could not open.</li>
+        </ul>
+        <p>The first message to the checker came back <strong>CANNOT CHECK</strong>: &ldquo;I could not get the brief, so I don&rsquo;t know the criteria and have checked nothing. This says nothing about the work itself.&rdquo; That is the answer you want. A checker that guesses is worse than no checker.</p>
+
+        <h2>What we took from it</h2>
+        <ul>
+            <li><strong>The builder is the wrong judge, even when it tries hard.</strong> Every failure above was something the builder believed it had done. None was laziness. Each was the last 10% the builder&rsquo;s own summary hid from it: the second page, the old account, the README nobody re-read.</li>
+            <li><strong>Keep the claims away from the checker.</strong> That is the whole trick, and it is NVIDIA&rsquo;s finding. A checker that reads &ldquo;all tests pass&rdquo; checks that the tests pass.</li>
+            <li><strong>Evidence, not opinions.</strong> Every verdict line has a command and its output. You can re-run it, and you can disagree with it.</li>
+            <li><strong>It costs a second run of work, so use it where a false &ldquo;done&rdquo; is expensive:</strong> shipped code, data changes, releases, work someone else builds on. Not for typo fixes.</li>
+        </ul>
+
+        <h2>Try it</h2>
+        <pre><code>git clone https://github.com/23blocks-OS/agentic-verify ~/.claude/skills/agentic-verify</code></pre>
+        <p>Then finish a task and say &ldquo;make sure it actually works before I tell the team.&rdquo; In AI Maestro (the skill ships in its plugin from the next release), the checker can be a standing agent on your team that slowly learns where your work usually breaks.</p>
+        <p>Thanks to Gaia Di Lorenzo, Severin Klingler and Christian Sch&uuml;ller at NVIDIA for writing honestly about what did not work.</p>
+  </div>
+  {{ARTICLE-END}}
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

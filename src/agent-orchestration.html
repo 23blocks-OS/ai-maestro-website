@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:article}}
+{{META}}
+</head>
+<body>
+{{NAV:orchestration}}
+<main id="main">
+<article class="article">
+  <header class="article-head wrap-text">
+    <p class="label movement rv">A plain guide</p>
+    <h1 class="h1 rv" style="--d:.08s">What is AI agent orchestration?</h1>
+    <p class="byline rv" style="--d:.16s">AI Maestro · December 10, 2026</p>
+  </header>
+  <div class="prose wrap-text">
+<p>AI agent orchestration is the work of making several AI agents act as one system: deciding who does what, passing work and information between them, keeping what they know, and bringing a person in when a decision needs one.</p>
+<p>With one agent, you do all of that yourself, in your head. With two or three, you start copying text between windows. Past that, the copying becomes your job. Orchestration is the name for the tools and habits that take that job back.</p>
+
+<h2>The jobs it covers</h2>
+<p>Whatever tool you use, the same six jobs come up.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Job</th><th>The question it answers</th><th>In AI Maestro</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Roles</strong></td><td>Who owns which work?</td><td>Each agent has a name, a role, a manager and the repositories it owns.</td></tr>
+    <tr><td><strong>Messages</strong></td><td>How does work move between agents?</td><td>An inbox per agent and signed messages (<a href="{{LINK:/agent-messaging.html}}">AMP</a>).</td></tr>
+    <tr><td><strong>Memory</strong></td><td>What does an agent know tomorrow?</td><td>Long-term memory per agent, built each night from its conversations.</td></tr>
+    <tr><td><strong>Approvals</strong></td><td>When must a person decide?</td><td>Rules that allow, deny or ask, and approval cards on desktop and phone.</td></tr>
+    <tr><td><strong>Schedules</strong></td><td>What runs without being asked?</td><td>A schedule that belongs to the agent and moves with it.</td></tr>
+    <tr><td><strong>Placement</strong></td><td>Which machine does the work?</td><td>A mesh of your computers, with agents that can <a href="{{LINK:/multi-machine.html}}">move between them</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Two styles</h2>
+<p>Tools for orchestration tend to follow one of two models. Both are useful. They answer different needs.</p>
+<h3>Agents as steps in a program</h3>
+<p>A program calls agents like functions: plan, then write, then review, then stop. The program holds the state and decides the order. This suits a fixed pipeline that runs, finishes and is run again. The agents do not need to outlive the run.</p>
+<h3>Agents as a standing team</h3>
+<p>Each agent is long-lived, closer to an employee than to a step. It owns something (a repository, a product, a process), keeps its memory between sessions, and gets better at its work over months. Agents talk to each other directly, and a person leads the team instead of running each step. This suits ongoing work that never really ends: a product, a support desk, a company.</p>
+<p>AI Maestro is built for the second model. It does not hide the agents behind a program; it gives each one a terminal you can open, an inbox, and a place on a board.</p>
+
+<h2>When you need it</h2>
+<ul>
+<li><strong>You copy text between agent windows</strong> more than a few times a day. Messages fix that.</li>
+<li><strong>Your agents start cold every morning</strong> and you explain the same context again. Memory fixes that.</li>
+<li><strong>You cannot tell which agent is waiting for you.</strong> One status, "needs you", fixes that.</li>
+<li><strong>Your agents need different machines</strong>, such as a Mac for iOS builds and Linux for Docker. Placement fixes that.</li>
+</ul>
+<p>If you run one agent at a time on one task, you probably do not need orchestration yet. A good terminal agent is enough.</p>
+
+<h2>What it does not do</h2>
+<p>Orchestration does not make an agent smarter or safer by itself. It organizes the work. Each agent is still as good as its model and its instructions, and safety still comes from the limits you set: permissions, credentials the agent cannot see, and machines it cannot reach.</p>
+
+<h2>Try it</h2>
+<p>AI Maestro is free and open source (MIT). It runs <a href="{{LINK:/claude-code.html}}">Claude Code</a>, <a href="{{LINK:/codex.html}}">Codex CLI</a>, <a href="{{LINK:/grok-build.html}}">Grok Build</a> and any terminal agent, on <a href="{{LINK:/self-hosted.html}}">machines you control</a>.</p>
+<pre><code>curl -fsSL aimaestro.sh/install | bash</code></pre>
+  </div>
+  <div class="article-end wrap-text">
+    <a class="back" href="{{LINK:/}}">AI Maestro</a>
+    <button class="btn btn-secondary btn-sm" type="button" data-copy-ai>Copy for AI</button>
+  </div>
+</article>
+</main>
+{{FOOTER}}
+</body>
+</html>

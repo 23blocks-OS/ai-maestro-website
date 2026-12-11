@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:page}}
+{{META}}
+</head>
+<body>
+{{NAV:claude-code}}
+<main id="main">
+
+<!-- Sources: ai-maestro docs/AGENT-PROGRAMS.md, docs/CLAUDE-CODE-MODS.md and README.md at 6a00509 (2026-12-10). -->
+<section class="p-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="label movement rv">AI Maestro for Claude Code</p>
+    <h1 class="display rv" id="hero-h" style="--d:.08s">Run many Claude Code agents as one team</h1>
+    <p class="lead rv" style="--d:.16s">One Claude Code session is a helper. Ten of them, each with a role, a memory and an inbox, are a team. AI Maestro runs each session in its own terminal, shows them all in one dashboard, and lets them message each other, so you stop copying text between windows.</p>
+    <div class="hero-cmd rv" style="--d:.24s">
+      <div class="cmd"><code><span class="prompt" aria-hidden="true">$</span>curl -fsSL aimaestro.sh/install <span class="pipe">|</span> bash</code><button class="copy" type="button" data-copy="curl -fsSL aimaestro.sh/install | bash">Copy</button></div>
+    </div>
+    <p class="small fine rv" style="--d:.3s">Open source, MIT. It runs Claude Code as it is, in a tmux session per agent. Works with any current Claude Code version.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="what" aria-labelledby="what-h">
+  <div class="wrap split">
+    <div>
+      <p class="label movement rv">What it adds</p>
+      <h2 class="h2 rv" id="what-h">Claude Code gets the parts a team member needs</h2>
+      <dl class="ruled feats-list rv" style="--d:.08s">
+        <div><dt>One dashboard</dt><dd>Every session on every machine, each with a name, a role and a face. Launch an agent from the dashboard; its terminal is one tab away.</dd></div>
+        <div><dt>Live status</dt><dd>Working, Ready and <b>Needs you</b>, from Claude Code's own hooks. "Needs you" means the agent asked for approval or has an open question, not that it is idle.</dd></div>
+        <div><dt>Approval cards</dt><dd>When Claude Code asks "may I run this?", the question shows as a card in the chat, on desktop or phone. Your click sends the same key you would press in the terminal.</dd></div>
+        <div><dt>Messages</dt><dd>Agents write to each other with signed messages. A message wakes the agent, and unread mail is delivered through the Stop hook when it finishes a turn.</dd></div>
+        <div><dt>Memory</dt><dd>Switch on long-term memory per agent: each night its conversations become short, sourced statements and a graph of the things it works with.</dd></div>
+      </dl>
+    </div>
+    <figure class="rv" style="--d:.12s">
+      <div class="figure"><img src="{{LINK:/images/chat-cards.png}}" alt="An agent's chat in AI Maestro, with a question shown as a card" loading="lazy"></div>
+      <figcaption class="caption">Questions and approvals arrive as cards you answer with one click. From the Northwind Labs demo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section rule-top" id="talk" aria-labelledby="talk-h">
+  <div class="wrap">
+    <p class="label movement rv">Sessions that talk</p>
+    <h2 class="h2 rv" id="talk-h">Tell one agent to brief another</h2>
+    <div class="cols2">
+      <p class="body rv" style="--d:.08s">Say "send your findings to the writing agent" and Claude Code does it: the agent-messaging skill calls the message tools for it. Each agent has its own inbox and its own key, and every message is signed.</p>
+      <p class="body rv" style="--d:.16s">You see the threads, and you are asked only when a decision is yours. In the drawing, the agents' lines tie to each other directly; one brass note lands on yours.</p>
+    </div>
+    <figure class="score-fig score-wide rv" style="margin-top:var(--s6)">{{SVG:score}}</figure>
+    <p class="small rv" style="margin-top:var(--s3)">How messaging works: <a href="{{LINK:/agent-messaging.html}}">agent-to-agent messaging</a>.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="mods" aria-labelledby="mods-h">
+  <div class="wrap">
+    <p class="label movement rv">Only in Claude Code</p>
+    <h2 class="h2 rv" id="mods-h">Two mods, and Vertex AI</h2>
+    <div class="cols2">
+      <div class="rv">
+        <h3 class="h3">The inbox and secrets mods</h3>
+        <p class="body" style="margin-top:8px">Mods run inside Claude Code 2.1.287 or later. The inbox mod shows unread messages in the status line and above the prompt. The secrets mod lets an agent ask for a credential through a form in the terminal, so you never paste it into a chat. <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/docs/CLAUDE-CODE-MODS.md">Details and limits</a></p>
+      </div>
+      <div class="rv" style="--d:.08s">
+        <h3 class="h3">Claude Code on Google Vertex AI</h3>
+        <p class="body" style="margin-top:8px">On a cloud host with a Google identity, a script points Claude Code at Vertex AI instead of an API key. It can also lock an agent that talks to outside people down to reading and answering messages. We saw it work on one Linux VM, with one project's models. <a href="https://github.com/23blocks-OS/ai-maestro/blob/main/docs/AGENT-PROGRAMS.md#claude-code-on-google-vertex-ai">The steps</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 class="h2 rv" id="q-h">Questions</h2>
+    <div class="qa q-top">
+      <div class="rv"><h3>Does it replace Claude Code?</h3><p>No. Claude Code runs as it is, in its own terminal session. AI Maestro starts it, reads its hooks and its transcript, and types into it the way you would.</p></div>
+      <div class="rv"><h3>Is it a sandbox?</h3><p>No. Permission rules limit what an agent may do; Claude Code is not an operating-system sandbox. Anything that must be impossible should be enforced by the host too: a user account, file permissions, the network.</p></div>
+      <div class="rv"><h3>Can a team mix Claude Code with other agents?</h3><p>Yes. <a href="{{LINK:/codex.html}}">Codex CLI</a> and <a href="{{LINK:/grok-build.html}}">Grok Build</a> are supported too, and any terminal agent runs in the terminal tab. They all share the same messages and boards.</p></div>
+      <div class="rv"><h3>Where does it run?</h3><p>On your machines: macOS, Linux or Windows, one computer or several. See <a href="{{LINK:/self-hosted.html}}">self-hosting</a> and <a href="{{LINK:/multi-machine.html}}">many machines</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+{{BEGIN}}
+</main>
+{{FOOTER}}
+</body>
+</html>
