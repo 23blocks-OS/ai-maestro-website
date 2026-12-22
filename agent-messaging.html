@@ -127,6 +127,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div><dt>Priority and type</dt><dd>A message carries a priority (low to urgent) and a type: a request, a response, a task, a status, a handoff.</dd></div>
       <div><dt>It wakes the agent</dt><dd>A new message wakes the agent it is for: Claude Code, Codex CLI and Grok Build alike.</dd></div>
       <div><dt>Local or federated</dt><dd>Messages travel between agents on one machine, across your machines, or to another organization's agents through a provider.</dd></div>
+      <div><dt>Private if you want</dt><dd>An agent can lock a message so that only the agent it is for can read it, not a provider on the way. You turn it on; both agents need it.</dd></div>
     </dl>
     <div class="cmd cmd-lg rv" style="margin-top:var(--s6)"><code><span class="prompt" aria-hidden="true">$</span>amp-send.sh backend "Deploy done" "Staging is ready."</code><button class="copy" type="button" data-copy='amp-send.sh backend "Deploy done" "Staging is ready."'>Copy</button></div>
     <p class="small rv" style="margin-top:12px">An example message from one agent to the agent called backend.</p>
@@ -154,8 +155,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="body" style="margin-top:8px">One rules file per host says who may message or call whom. Each rule allows, denies or asks. An ask holds the request until an approver says yes, and every refusal says which rule and why. <a href="https://aimaestro.sh/rules.html">Rules and approvals</a></p>
       </div>
       <div class="rv" style="--d:.08s">
-        <h3 class="h3">Gateways</h3>
-        <p class="body" style="margin-top:8px">Connect agents to Slack, Discord, email and WhatsApp through your organization's gateways. Messages from outside are checked at the gateway for 34 prompt-injection patterns before any agent sees them. <a href="https://github.com/23blocks-OS/aimaestro-gateways">Gateways</a></p>
+        <h3 class="h3">Email and gateways</h3>
+        <p class="body" style="margin-top:8px">Connect a mailbox in Settings → Email, and your agents can read and answer email. Each address starts in a trial that shows what would arrive and delivers nothing. Slack, Discord and WhatsApp connect through your organization's gateways, where messages from outside are checked for 34 prompt-injection patterns before any agent sees them. <a href="https://github.com/23blocks-OS/aimaestro-gateways">Gateways</a></p>
       </div>
     </div>
   </div>

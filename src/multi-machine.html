@@ -37,8 +37,8 @@
     <p class="label movement rv">Moving an agent</p>
     <h2 class="h2 rv" id="move-h">An agent can change machines</h2>
     <div class="cols2">
-      <p class="body rv" style="--d:.08s">Move an agent to another host, and the Move dialog can clone its repositories there. Cloning is on by default, and it gets what is on the git remote: push first, because unpushed work does not travel. Its schedule travels too, because the timer belongs to the agent, not to the machine.</p>
-      <p class="body rv" style="--d:.16s">That is why agents in AI Maestro never share one working copy. Git worktrees share one store on one disk, so they stop working once your agents sit on different computers. Each agent clones, works on its own branch and integrates through git, like engineers on a team.</p>
+      <p class="body rv" style="--d:.08s">Move an agent to another host and it arrives as itself: its name and address, its memory, conversations and messages, its schedule, and the files in its working folder, with the work it has not pushed yet (up to 2 GB). Other repositories it uses can be cloned there, and a clone gets only what was pushed. Put the agent to sleep first; it wakes on the new machine and goes on.</p>
+      <p class="body rv" style="--d:.16s">Because agents move, they never share one working copy. Git worktrees share one store on one disk, so they stop working once your agents sit on different computers. Each agent clones, works on its own branch and integrates through git, like engineers on a team.</p>
     </div>
   </div>
 </section>
